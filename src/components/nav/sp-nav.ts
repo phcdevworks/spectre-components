@@ -6,10 +6,12 @@ import { SpectreProjectableElement } from '../../utils/projectable'
 import {
   isAccentColor,
   isAccentEdge,
+  isLinkToneOption,
   isNavAlign,
   sanitizeUtilityClasses,
   type SpectreAccentColor,
   type SpectreAccentEdge,
+  type SpectreLinkToneOption,
   type SpectreNavAlign
 } from '../../utils/form'
 
@@ -18,7 +20,8 @@ import {
   getNavLinksClasses,
   type NavAccentColor,
   type NavAccentEdge,
-  type NavAlign
+  type NavAlign,
+  type NavLinkTone
 } from '@phcdevworks/spectre-ui'
 
 export interface SpectreNavProps {
@@ -30,6 +33,7 @@ export interface SpectreNavProps {
   fullWidth?: boolean | undefined
   id?: string | null | undefined
   innerClass?: string | undefined
+  linkTone?: SpectreLinkToneOption | undefined
   sticky?: boolean | undefined
   title?: string | null | undefined
 }
@@ -47,6 +51,7 @@ export class SpectreNavElement
     bordered: { type: Boolean, reflect: true },
     fullWidth: { attribute: 'full-width', type: Boolean, reflect: true },
     innerClass: { attribute: 'inner-class', type: String },
+    linkTone: { attribute: 'link-tone', type: String, reflect: true },
     sticky: { type: Boolean, reflect: true }
   }
 
@@ -56,6 +61,7 @@ export class SpectreNavElement
   bordered: boolean | undefined = false
   fullWidth: boolean | undefined = false
   innerClass: string | undefined = undefined
+  linkTone: SpectreLinkToneOption | undefined = undefined
   sticky: boolean | undefined = false
 
   override get id(): string {
@@ -114,6 +120,13 @@ export class SpectreNavElement
     if (changedProperties.has('fullWidth') && this.fullWidth == null) {
       this.fullWidth = false
     }
+    if (
+      changedProperties.has('linkTone') &&
+      this.linkTone != null &&
+      !isLinkToneOption(this.linkTone)
+    ) {
+      this.linkTone = undefined
+    }
     if (changedProperties.has('sticky') && this.sticky == null) {
       this.sticky = false
     }
@@ -136,6 +149,9 @@ export class SpectreNavElement
       }),
       bordered: this.bordered ?? false,
       fullWidth: this.fullWidth ?? false,
+      ...(this.linkTone !== undefined && {
+        linkTone: this.linkTone as NavLinkTone
+      }),
       sticky: this.sticky ?? false,
       ...(this.align !== undefined && { align: this.align as NavAlign })
     })

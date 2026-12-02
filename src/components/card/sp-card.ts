@@ -3,12 +3,12 @@ import { ifDefined } from 'lit/directives/if-defined.js'
 
 import { SpectreProjectableElement } from '../../utils/projectable'
 import {
-  isAccentColor,
+  isActionAccentColor,
   isAccentEdge,
   isCardPaddingSize,
   isCardVariant,
   sanitizeUtilityClasses,
-  type SpectreAccentColor,
+  type SpectreActionAccentColor,
   type SpectreAccentEdge,
   type SpectreCardPaddingSize,
   type SpectreCardVariant
@@ -52,7 +52,7 @@ const paddedConverter = {
 
 export interface SpectreCardProps extends SpectreInteractionStateProps {
   accent?: SpectreAccentEdge | undefined
-  accentColor?: SpectreAccentColor | undefined
+  accentColor?: SpectreActionAccentColor | undefined
   ariaLabel?: string | null
   ariaLabelledBy?: string | null
   ariaDescribedBy?: string | null
@@ -89,7 +89,7 @@ export class SpectreCardElement
   hovered: boolean | undefined = false
 
   accent: SpectreAccentEdge | undefined = undefined
-  accentColor: SpectreAccentColor | undefined = undefined
+  accentColor: SpectreActionAccentColor | undefined = undefined
   disabled: boolean | undefined = false
   fullHeight: boolean | undefined = false
   innerClass: string | undefined = undefined
@@ -139,7 +139,7 @@ export class SpectreCardElement
     if (
       changedProperties.has('accentColor') &&
       this.accentColor != null &&
-      !isAccentColor(this.accentColor)
+      !isActionAccentColor(this.accentColor)
     ) {
       this.accentColor = undefined
     }

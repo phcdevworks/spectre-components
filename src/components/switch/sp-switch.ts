@@ -4,12 +4,18 @@ import { live } from 'lit/directives/live.js'
 
 import { SpectreBaseElement } from '../../utils/base'
 import { ProjectionController } from '../../utils/projection'
-import { isInputSize, type SpectreInputSize } from '../../utils/form'
+import {
+  isInputSize,
+  isLinkToneOption,
+  type SpectreInputSize,
+  type SpectreLinkToneOption
+} from '../../utils/form'
 
 import {
   getInputLabelClasses,
   getSwitchClasses,
-  type SwitchSize
+  type SwitchSize,
+  type SwitchTone
 } from '@phcdevworks/spectre-ui'
 
 export interface SpectreSwitchProps {
@@ -26,6 +32,7 @@ export interface SpectreSwitchProps {
   required?: boolean | undefined
   size?: SpectreInputSize | undefined
   title?: string | null | undefined
+  tone?: SpectreLinkToneOption | undefined
   value?: string | undefined
 }
 
@@ -44,6 +51,7 @@ export class SpectreSwitchElement
     name: { type: String, reflect: true },
     required: { type: Boolean, reflect: true },
     size: { type: String, reflect: true },
+    tone: { type: String, reflect: true },
     value: { type: String }
   }
 
@@ -55,6 +63,7 @@ export class SpectreSwitchElement
   name: string | undefined = undefined
   required: boolean | undefined = false
   size: SpectreInputSize | undefined = 'md'
+  tone: SpectreLinkToneOption | undefined = 'default'
   value: string | undefined = 'on'
 
   override get id(): string {
@@ -95,6 +104,12 @@ export class SpectreSwitchElement
     ) {
       this.size = 'md'
     }
+    if (
+      changedProperties.has('tone') &&
+      (this.tone == null || !isLinkToneOption(this.tone))
+    ) {
+      this.tone = 'default'
+    }
   }
 
   private get nativeInput(): HTMLInputElement | null {
@@ -133,7 +148,8 @@ export class SpectreSwitchElement
         .checked="${live(this.checked ?? false)}"
         class="${getSwitchClasses({
           focused: this.focused ?? false,
-          size: this.size as SwitchSize
+          size: this.size as SwitchSize,
+          tone: (this.tone ?? 'default') as SwitchTone
         })}"
         data-sp-switch-native
         ?disabled="${disabled}"

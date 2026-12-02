@@ -19,6 +19,8 @@ export const spectreButtonVariants = [
   'success',
   'cta',
   'action',
+  'actionOutline',
+  'actionGhost',
   'accent',
   'accentOutline',
   'inverse',
@@ -148,6 +150,32 @@ export type SpectreAccentColor = (typeof spectreAccentColors)[number]
 
 export function isAccentColor(value: unknown): value is SpectreAccentColor {
   return (spectreAccentColors as readonly string[]).includes(value as string)
+}
+
+export const spectreActionAccentColors = [
+  ...spectreAccentColors,
+  'action'
+] as const
+
+export type SpectreActionAccentColor =
+  (typeof spectreActionAccentColors)[number]
+
+export function isActionAccentColor(
+  value: unknown
+): value is SpectreActionAccentColor {
+  return (spectreActionAccentColors as readonly string[]).includes(
+    value as string
+  )
+}
+
+export const spectreLinkToneOptions = ['default', 'action'] as const
+
+export type SpectreLinkToneOption = (typeof spectreLinkToneOptions)[number]
+
+export function isLinkToneOption(
+  value: unknown
+): value is SpectreLinkToneOption {
+  return (spectreLinkToneOptions as readonly string[]).includes(value as string)
 }
 
 export const spectreFooterAppearances = ['dark', 'light', 'system'] as const
@@ -918,6 +946,7 @@ export const spectreTextVariants = [
   'meta',
   'brand',
   'accent',
+  'action',
   'onInverse',
   'onInverseMuted',
   'onInverseBrand',
@@ -1033,7 +1062,7 @@ export function isTextUnderlineOffset(
   )
 }
 
-export const spectreLinkTones = ['default', 'onInverse'] as const
+export const spectreLinkTones = ['default', 'onInverse', 'action'] as const
 
 export type SpectreLinkTone = (typeof spectreLinkTones)[number]
 

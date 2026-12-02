@@ -6,6 +6,47 @@ reflects package releases published to npm.
 
 ## [Unreleased]
 
+## [1.26.0] - 2026-12-02
+
+**Release Title:** Action Theme Parity
+
+Contract change type: additive
+
+### Added
+
+- `spectre-ui` 5.10.0 `action` colour options, so components that sit beside an
+  action button follow the theme's `data-spectre-action` colour:
+  - `sp-button` `variant="actionOutline"` and `variant="actionGhost"`.
+  - `sp-card` and `sp-footer` `accent-color="action"` for the accent rail.
+  - `sp-footer` and `sp-nav` `link-tone` (`default` | `action`): link (and
+    footer chip) hovers and the active nav link in the action colour. Unknown
+    values are dropped.
+  - `sp-switch` `tone` (`default` | `action`) paints the checked track in the
+    action colour. Unknown values fall back to `default`.
+  - `sp-text` `variant="action"` and `sp-link` `tone="action"`.
+- New exports: `spectreSwitchTones`/`SpectreSwitchTone`,
+  `spectreNavLinkTones`/`SpectreNavLinkTone`,
+  `spectreFooterLinkTones`/`SpectreFooterLinkTone`, and
+  `spectreFooterAccentColors`/`SpectreFooterAccentColor`.
+  `spectreCardAccentColors`, `spectreButtonVariants`, `spectreTextVariants`, and
+  `spectreLinkTones` list the new values. `sp-nav` `accent-color` still rejects
+  `action`, matching `getNavClasses`.
+
+- A manual `Publish to npm` GitHub Actions workflow publishes a tagged release
+  through npm Trusted Publishing (OIDC), so no npm token is stored. It refuses
+  to publish a version without a `v<version>` tag or one already on npm.
+- `npm publish` now runs the full `npm run check` gate first through a
+  `prepublishOnly` script.
+
+### Changed
+
+- Dependencies move to `@phcdevworks/spectre-ui` `^5.10.0` and
+  `@phcdevworks/spectre-tokens` `^4.16.0`. Consumers pick up the 5.10.0 dark
+  mode fixes (ghost and link buttons, neutral icon box and card rail), rendered
+  footer and nav accent rails, `appearance="system"` footers that follow the
+  nearest `data-spectre-theme`, and outlined dark-mode secondary buttons from
+  tokens 4.16.0 with no component change.
+
 ## [1.25.0] - 2026-10-23
 
 **Release Title:** Icons and Action Parity
@@ -16,24 +57,23 @@ Contract change type: additive
 
 - `sp-icon` renders a glyph by name from the icon sets `@phcdevworks/spectre-ui`
   5.8.0 ships at `@phcdevworks/spectre-ui/icons`. `registerIconSet()` registers
-  a whole entry under its `iconSet.id` (`lucide`, `mdi`, `brands`,
-  `fa-solid`, `fa-regular`, `fa-brands`), and `registerIcons(set, icons)`
-  registers only the icons a page uses, so nothing ships by default. Lucide is
-  the default outline set; `set="fa-solid"` covers filled icons. Attributes:
-  `name`, `set`, `size` (`xs`–`3xl`, through `getIconSizeClasses`; omitted
-  follows the font size), and `label` (omitted renders the icon decorative).
-  The registry is shared across entry points. Own `./icon` entry point.
-  Requested by `spectre-base`.
+  a whole entry under its `iconSet.id` (`lucide`, `mdi`, `brands`, `fa-solid`,
+  `fa-regular`, `fa-brands`), and `registerIcons(set, icons)` registers only the
+  icons a page uses, so nothing ships by default. Lucide is the default outline
+  set; `set="fa-solid"` covers filled icons. Attributes: `name`, `set`, `size`
+  (`xs`–`3xl`, through `getIconSizeClasses`; omitted follows the font size), and
+  `label` (omitted renders the icon decorative). The registry is shared across
+  entry points. Own `./icon` entry point. Requested by `spectre-base`.
 - `spectre-ui` 5.8.0 `action` colour options, so a child theme recolours them
   with `data-spectre-action` on `<html>`: `sp-button` `variant="action"`,
   `sp-stat` `unit-tone` (`accent` | `action`), `sp-quote`
   `accent-color="action"`, and `sp-footer` `surface="action"`. New exports:
-  `spectreStatUnitTones`, `SpectreStatUnitTone`; `spectreQuoteAccentColors`
-  and `SpectreQuoteAccentColor` now list `action`.
-- `sp-sidebar` groups use the 5.8.0 group recipes: each `<details
-  slot="group">` summary gets a disclosure chevron
-  (`getSidebarGroupIconClasses`) that turns when the group opens, and a
-  child with `slot="content"` gets `getSidebarGroupContentClasses`.
+  `spectreStatUnitTones`, `SpectreStatUnitTone`; `spectreQuoteAccentColors` and
+  `SpectreQuoteAccentColor` now list `action`.
+- `sp-sidebar` groups use the 5.8.0 group recipes: each `<details slot="group">`
+  summary gets a disclosure chevron (`getSidebarGroupIconClasses`) that turns
+  when the group opens, and a child with `slot="content"` gets
+  `getSidebarGroupContentClasses`.
 - `sp-sidebar-toggle` `hovered` and `focused` force the hover and focus look
   through `getSidebarToggleClasses`.
 - `sp-prose` `size` (`md` | `lg` | `xl`) sets the body text size through
@@ -48,8 +88,7 @@ Contract change type: additive
 - `sp-rating` stars rendered empty, so only the label showed. Each star now
   draws Lucide's star glyph, filled with `currentColor` at 1em of the rating
   size, so `.sp-rating-star` and `.sp-rating-star--filled` colour it from
-  `--sp-component-rating-star-empty` and `-filled`. Requested by
-  `spectre-base`.
+  `--sp-component-rating-star-empty` and `-filled`. Requested by `spectre-base`.
 
 ### Changed
 
@@ -71,18 +110,17 @@ Contract change type: additive
 
 - `@phcdevworks/spectre-ui` 5.7.0 parity, matching `spectre-ui-astro` 4.13.0:
   - `sp-link` on `getLinkClasses`, with `tone` (`default` | `onInverse`),
-    `decoration`, `underline-offset`, `current` (`aria-current="page"`),
-    `href`, `target`, and `rel`. Own `./link` entry point.
+    `decoration`, `underline-offset`, `current` (`aria-current="page"`), `href`,
+    `target`, and `rel`. Own `./link` entry point.
   - `sp-divider` on `getDividerClasses`, rendering an `<hr>`, with
     `inner-class`. Own `./divider` entry point.
-  - `sp-surface` on `getSurfaceClasses`, with every `--sp-surface-*` role,
-    the `hover`, `selected`, and `active` states, `as` (`div` | `section` |
-    `article` | `aside` | `header` | `footer` | `li`), and `inner-class`.
-    With `as="li"` the host is `display: contents`. Own `./surface` entry
-    point.
-  - `sp-text` `font-size` (numeric `12`–`128` scale), `tracking`,
-    `decoration`, `underline-offset`, `tabular-nums`, and `balance`, passed
-    to `getTextClasses` like `weight` and `leading`. A `preset` ignores them.
+  - `sp-surface` on `getSurfaceClasses`, with every `--sp-surface-*` role, the
+    `hover`, `selected`, and `active` states, `as` (`div` | `section` |
+    `article` | `aside` | `header` | `footer` | `li`), and `inner-class`. With
+    `as="li"` the host is `display: contents`. Own `./surface` entry point.
+  - `sp-text` `font-size` (numeric `12`–`128` scale), `tracking`, `decoration`,
+    `underline-offset`, `tabular-nums`, and `balance`, passed to
+    `getTextClasses` like `weight` and `leading`. A `preset` ignores them.
     `size` takes `7xl`, `8xl`, and `9xl`.
   - `sp-grid` `columns` takes `auto` and per-breakpoint `{ base, md, lg }`
     values, as a property or a JSON attribute. Numeric attributes read as
@@ -99,8 +137,8 @@ Contract change type: additive
   `getOpacityClasses`, `getZIndexClasses`, `getIconSizeClasses`,
   `getAspectRatioClasses`, `getElevationClasses`, `getMotionClasses`, and
   `getChartColorClasses`. They have no element; pass their output to
-  `inner-class`. `spectreThemeModes` and `spectreDensityModes` are
-  re-exported too.
+  `inner-class`. `spectreThemeModes` and `spectreDensityModes` are re-exported
+  too.
 
 ### Changed
 
@@ -122,65 +160,63 @@ Contract change type: additive
 - `@phcdevworks/spectre-ui` 5.5.0 parity, requested by `spectre-base`
   (2026-10-11) so a child theme no longer restyles component internals:
   - `sp-text` `leading` (`none` | `tight` | `snug` | `normal` | `relaxed` |
-    `loose`), passed through to `getTextClasses({ leading })`, and the
-    `accent`, `onSurfaceAccent`, `onInverseBrand`, and `onInverseAccent`
-    variants. Like `weight`, `leading` applies to the text recipe only; a
-    `preset` keeps its own line height.
+    `loose`), passed through to `getTextClasses({ leading })`, and the `accent`,
+    `onSurfaceAccent`, `onInverseBrand`, and `onInverseAccent` variants. Like
+    `weight`, `leading` applies to the text recipe only; a `preset` keeps its
+    own line height.
   - `sp-button` `variant="accentOutline"`.
   - `sp-stepper` `tone` (`brand` | `accent`) on the active and done steps.
     Without `tone` the step classes are unchanged.
   - `accent-color="accent"` on every component with an accent rail.
-  - `sp-quote` on `getQuoteClasses` and its text and attribution recipes,
-    with `size` (`sm` to an `xl` statement), `surface` (`plain` | `subtle` |
+  - `sp-quote` on `getQuoteClasses` and its text and attribution recipes, with
+    `size` (`sm` to an `xl` statement), `surface` (`plain` | `subtle` |
     `inverse`), `accent` (`edge` | `mark` | `none`), `accent-color`, `align`,
     and `cite`. Unslotted content is the quote; the `avatar`, `name`, `role`,
     and `organization` slots build the `<figcaption>`. It is a new component
     rather than an `sp-testimonial` option because the recipe is a separate
     family. It has its own `./quote` subpath entry point.
-  - `sp-stat` on `getStatClasses` and its figure, unit, and label recipes,
-    with `size`, `align`, and `surface` (`page` | `surface` | `inverse`). The
-    `unit` slot takes the surface's accent colour. Own `./stat` entry point.
+  - `sp-stat` on `getStatClasses` and its figure, unit, and label recipes, with
+    `size`, `align`, and `surface` (`page` | `surface` | `inverse`). The `unit`
+    slot takes the surface's accent colour. Own `./stat` entry point.
   - `sp-section-head` on `getSectionHeadClasses`, with `layout` (`stacked` |
-    `split`) and `align`. The `eyebrow` and `title` slots fill the title
-    part; the lead and the `actions` slot fill the lead part. Own
-    `./section-head` entry point. Every `spectre-ui` 5.5.0 recipe now has a
-    component consumer.
+    `split`) and `align`. The `eyebrow` and `title` slots fill the title part;
+    the lead and the `actions` slot fill the lead part. Own `./section-head`
+    entry point. Every `spectre-ui` 5.5.0 recipe now has a component consumer.
   - Exported allowlists: `spectreTextLeadings`, `spectreStepperTones`,
     `spectreQuoteSizes`, `spectreQuoteSurfaces`, `spectreQuoteAccents`,
     `spectreQuoteAccentColors`, `spectreQuoteAligns`, `spectreStatSizes`,
-    `spectreStatAligns`, `spectreStatSurfaces`, `spectreSectionHeadLayouts`,
-    and `spectreSectionHeadAligns`, with their types.
+    `spectreStatAligns`, `spectreStatSurfaces`, `spectreSectionHeadLayouts`, and
+    `spectreSectionHeadAligns`, with their types.
 - Phase 17 element roles (`spectre-tokens` 4.13.0, styled by `spectre-ui`
-  5.5.0): `sp-prose` `accent-markers` colours list markers with the accent
-  role. `sp-table` captions and footer rows, `sp-select` option states, link
-  underlines, bold weights, `<meter>`, and code syntax colours need no
-  component change, because the recipe CSS styles the native elements these
-  components already render. Tests cover the `sp-table` caption and footer.
-  No component was added for `<meter>` or code blocks, because `spectre-ui`
-  has no recipe for either.
+  5.5.0): `sp-prose` `accent-markers` colours list markers with the accent role.
+  `sp-table` captions and footer rows, `sp-select` option states, link
+  underlines, bold weights, `<meter>`, and code syntax colours need no component
+  change, because the recipe CSS styles the native elements these components
+  already render. Tests cover the `sp-table` caption and footer. No component
+  was added for `<meter>` or code blocks, because `spectre-ui` has no recipe for
+  either.
 
 - `sp-grid` `explicit-template` accepts the `fluid-fixed` template with its
-  `count` (1–4 fixed tracks, default 2), and per-breakpoint
-  `{ base, md, lg }` values for `template`, `weight`, and `count`, matching
-  `getGridClasses`. A responsive `weight` or `count` applies only where
-  `template` is also set. Exports `spectreGridTemplates` and the
-  `SpectreGridTemplate`, `SpectreGridTemplateOptions`,
-  `SpectreGridFixedTrackCountOptions`, and
+  `count` (1–4 fixed tracks, default 2), and per-breakpoint `{ base, md, lg }`
+  values for `template`, `weight`, and `count`, matching `getGridClasses`. A
+  responsive `weight` or `count` applies only where `template` is also set.
+  Exports `spectreGridTemplates` and the `SpectreGridTemplate`,
+  `SpectreGridTemplateOptions`, `SpectreGridFixedTrackCountOptions`, and
   `SpectreGridExplicitTemplateOptions` types.
 
 ### Fixed
 
 - `npm run build` and `npm run dev` no longer run out of memory
   (`ERR_WORKER_OUT_OF_MEMORY`). The `rollup-plugin-dts` copy bundled in tsup
-  only puts entries into one TypeScript program when they share a directory,
-  so declaration builds created a full program for each component entry
-  (about 65 MB each) and passed the 4 GB heap limit at 61 entries. The new
+  only puts entries into one TypeScript program when they share a directory, so
+  declaration builds created a full program for each component entry (about 65
+  MB each) and passed the 4 GB heap limit at 61 entries. The new
   `scripts/build.ts` builds declarations from one-line re-export stubs in one
-  temporary directory. Peak memory drops from 5.2 GB to 1.3 GB and stays flat
-  as components are added. The published declarations are unchanged except
-  that root re-exports are now listed alphabetically.
-  `tsup.config.ts` remains the source of entry points. `npm run dev` runs the
-  same script with `--watch`, which keeps the stubs until the watcher exits.
+  temporary directory. Peak memory drops from 5.2 GB to 1.3 GB and stays flat as
+  components are added. The published declarations are unchanged except that
+  root re-exports are now listed alphabetically. `tsup.config.ts` remains the
+  source of entry points. `npm run dev` runs the same script with `--watch`,
+  which keeps the stubs until the watcher exits.
 
 ## [1.22.0] - 2026-10-04
 
@@ -192,19 +228,19 @@ Contract change type: additive
 
 - `@phcdevworks/spectre-ui` 5.4.0 parity, requested by a downstream integration
   (2026-09-24 to 2026-10-01):
-  - `sp-footer` `appearance` (`dark` | `light` | `system`, default `dark`)
-    and `surface` (`page` | `card` | `subtle` | `inverse` | `hero`), passed
-    through to `getFooterClasses`. A site can switch the footer palette or
-    put it on a published surface role without selecting `.sp-footer` or
+  - `sp-footer` `appearance` (`dark` | `light` | `system`, default `dark`) and
+    `surface` (`page` | `card` | `subtle` | `inverse` | `hero`), passed through
+    to `getFooterClasses`. A site can switch the footer palette or put it on a
+    published surface role without selecting `.sp-footer` or
     `[data-sp-footer-native]`.
-  - `sp-section` `hero` (`sm` | `md` | `lg`) for asymmetric hero padding, and
-    a boolean `attached` that drops the top padding of a band belonging to the
-    section above. Both pass through to `getSectionClasses`. The hero size is
-    an attribute on `sp-section` rather than a separate `sp-hero`, and it uses
-    the recipe's own option name.
+  - `sp-section` `hero` (`sm` | `md` | `lg`) for asymmetric hero padding, and a
+    boolean `attached` that drops the top padding of a band belonging to the
+    section above. Both pass through to `getSectionClasses`. The hero size is an
+    attribute on `sp-section` rather than a separate `sp-hero`, and it uses the
+    recipe's own option name.
   - `xl`, `2xl`, `3xl`, and `4xl` steps on `sp-section` `spacing`/`gap`,
-    `sp-stack` `gap`, `sp-grid` `gap`/`row-gap`/`column-gap`, and
-    `sp-container` `padding`. The README documents the 8px layout grid rule.
+    `sp-stack` `gap`, `sp-grid` `gap`/`row-gap`/`column-gap`, and `sp-container`
+    `padding`. The README documents the 8px layout grid rule.
   - `sp-text` `weight` (`400`–`900`), passed through to
     `getTextClasses({ weight })`.
   - `sp-logo-cloud` on `getLogoCloudClasses`/`getLogoCloudItemClasses`, with
@@ -218,16 +254,16 @@ Contract change type: additive
   - Exported allowlists: `spectreFooterAppearances`, `spectreFooterSurfaces`,
     `spectreSectionHeroSizes`, `spectreTextWeights`, `spectreLogoCloudSizes`,
     `spectreLogoCloudFills`, and `spectreSkeletonShapes`, with their types.
-- Browser regression coverage (`browser-tests/layout-fixes.spec.ts`) for
-  stack text alignment, nested grid placement, inline text line boxes, and
-  logo cloud tiles, plus `browser-tests/skeleton.spec.ts` for skeleton shapes
-  and reduced motion.
+- Browser regression coverage (`browser-tests/layout-fixes.spec.ts`) for stack
+  text alignment, nested grid placement, inline text line boxes, and logo cloud
+  tiles, plus `browser-tests/skeleton.spec.ts` for skeleton shapes and reduced
+  motion.
 
 ### Changed
 
 - Regenerated the Playwright visual baselines for `spectre-ui` 5.4.0's
-  documented visual changes: control heights and padding, badge and tag
-  padding on the 8px grid, and the 16px `md` stack and grid gap.
+  documented visual changes: control heights and padding, badge and tag padding
+  on the 8px grid, and the 16px `md` stack and grid gap.
 
 ### Fixed
 
@@ -252,67 +288,64 @@ Contract change type: additive
 
 ### Added
 
-- Broad component inventory (TODO.md "Requested by Downstream",
-  approved by Bradley Potts on 2026-09-24), backed by the matching
-  `@phcdevworks/spectre-ui` 5.3.0 recipes. Each implements the established
-  behavior contract, not another system's visuals, and has its own subpath
-  entry point:
-  - `sp-tabs` / `sp-tab-panel` — WAI-ARIA tabs with automatic activation,
-    roving `tabindex`, arrow/`Home`/`End` keys (vertical-aware), disabled-tab
-    skipping, `line`/`pill` variants, `vertical`, `full-width`, and a
-    `selected-index` property with an `sp-change` event.
+- Broad component inventory (TODO.md "Requested by Downstream", approved by
+  Bradley Potts on 2026-09-24), backed by the matching `@phcdevworks/spectre-ui`
+  5.3.0 recipes. Each implements the established behavior contract, not another
+  system's visuals, and has its own subpath entry point:
+  - `sp-tabs` / `sp-tab-panel` — WAI-ARIA tabs with automatic activation, roving
+    `tabindex`, arrow/`Home`/`End` keys (vertical-aware), disabled-tab skipping,
+    `line`/`pill` variants, `vertical`, `full-width`, and a `selected-index`
+    property with an `sp-change` event.
   - `sp-accordion` / `sp-accordion-item` — button/region disclosure items with
-    `open`, `disabled`, a `slot="header"` override, `sp-open`/`sp-close`
-    events, single-open behavior unless `multiple`, and `flush`.
+    `open`, `disabled`, a `slot="header"` override, `sp-open`/`sp-close` events,
+    single-open behavior unless `multiple`, and `flush`.
   - `sp-breadcrumb` — `<nav>`/`<ol>` trail from projected children, with
     `aria-current="page"` on the last item and an optional decorative
     `separator`.
-  - `sp-list-group` / `sp-list-group-item` — static `<li>`, link, or button
-    rows with `active`, `selected`, and `disabled` states, `flush`,
-    `horizontal`, `accent`/`accent-color`, and an `sp-select` event.
+  - `sp-list-group` / `sp-list-group-item` — static `<li>`, link, or button rows
+    with `active`, `selected`, and `disabled` states, `flush`, `horizontal`,
+    `accent`/`accent-color`, and an `sp-select` event.
   - `sp-offcanvas` — slide-in dialog with `start`/`end`/`top`/`bottom`
-    placement, a header title and close button, header/footer slots, focus
-    trap, `Esc`/backdrop dismissal, focus restoration, and `sp-close`.
+    placement, a header title and close button, header/footer slots, focus trap,
+    `Esc`/backdrop dismissal, focus restoration, and `sp-close`.
   - `sp-carousel` — WAI-ARIA carousel over the native scroll-snap viewport
-    (swipe stays in sync), with previous/next controls, indicators, arrow
-    keys, `loop`, `fade`, and `sp-change`. No autoplay.
-  - `sp-table` — styles an authored `<table>` (`size`, `striped`,
-    `hoverable`, `bordered`) inside the scroll wrapper, which becomes a
-    focusable region when labelled.
+    (swipe stays in sync), with previous/next controls, indicators, arrow keys,
+    `loop`, `fade`, and `sp-change`. No autoplay.
+  - `sp-table` — styles an authored `<table>` (`size`, `striped`, `hoverable`,
+    `bordered`) inside the scroll wrapper, which becomes a focusable region when
+    labelled.
   - `sp-pagination` — page range with ellipses (`page`, `total`, `siblings`),
-    `sm`/`md`/`lg` sizes, button or `href-template` link modes, and
-    `sp-change`.
+    `sm`/`md`/`lg` sizes, button or `href-template` link modes, and `sp-change`.
   - `sp-stepper` — `<ol>` of steps from projected children with
     done/active/pending states derived from `current`, and `horizontal`/
     `vertical` orientation.
 - `sp-alert` gains the `brand` variant, a `dismissible` close button
-  (`dismiss-label`, `sp-dismiss` event), and a `slot="icon"` leading icon
-  slot, backed by `getAlertIconClasses`/`getAlertDismissClasses`.
+  (`dismiss-label`, `sp-dismiss` event), and a `slot="icon"` leading icon slot,
+  backed by `getAlertIconClasses`/`getAlertDismissClasses`.
 - Browser regression coverage (`npm run test:browser`) for the new components'
   structural recipe styles (item dividers, step connectors, breadcrumb
   separators), carousel scrolling, and offcanvas focus.
 - Full `@phcdevworks/spectre-ui` 5.3.0 recipe parity. Every published recipe
   helper now has a component consumer:
-  - New components: `sp-switch`, `sp-range`, `sp-file-input`,
-    `sp-input-group`, `sp-choice-card`, `sp-progress`, `sp-popover`,
-    `sp-datepicker` (inline calendar with WAI-ARIA date-grid keyboard support
-    and a hidden form input), `sp-external-auth-button`, `sp-card-bleed`, and
-    `sp-prose`, each with its own subpath entry point.
-  - New values: `sp-button` `warning`/`link`/`light`/`dark`, `sp-badge`
-    `brand`, `sp-spinner` `inverse`, `sp-toast` `neutral`, `sp-text`
-    `onSurface*` variants, `sp-container` `max-width="none|wide"`, and
-    `sp-stack` `basis="none"`.
+  - New components: `sp-switch`, `sp-range`, `sp-file-input`, `sp-input-group`,
+    `sp-choice-card`, `sp-progress`, `sp-popover`, `sp-datepicker` (inline
+    calendar with WAI-ARIA date-grid keyboard support and a hidden form input),
+    `sp-external-auth-button`, `sp-card-bleed`, and `sp-prose`, each with its
+    own subpath entry point.
+  - New values: `sp-button` `warning`/`link`/`light`/`dark`, `sp-badge` `brand`,
+    `sp-spinner` `inverse`, `sp-toast` `neutral`, `sp-text` `onSurface*`
+    variants, `sp-container` `max-width="none|wide"`, and `sp-stack`
+    `basis="none"`.
   - New options: `sp-badge` `dot`/`interactive`; `sp-rating`
-    `interactive`/`pill`/`full-width`; `sp-alert` `interactive`;
-    `sp-container` `padding`; `sp-section` `spacing`/`gap`; `sp-grid`
-    `col-start`; `sp-nav-item` `active` (with `aria-current="page"`) and
-    `disabled`, plus its dropdown's `viewport`, `full-width`, and
-    `accent`/`accent-color`.
+    `interactive`/`pill`/`full-width`; `sp-alert` `interactive`; `sp-container`
+    `padding`; `sp-section` `spacing`/`gap`; `sp-grid` `col-start`;
+    `sp-nav-item` `active` (with `aria-current="page"`) and `disabled`, plus its
+    dropdown's `viewport`, `full-width`, and `accent`/`accent-color`.
   - `sp-text` typography presets: `preset="heading|display|lead"` with
     `heading-level` and `display-level`.
   - Forced `hovered`/`focused`/`active` interaction states on every component
-    whose recipe supports them (`hovered`/`focused` only where the recipe has
-    no pressed state, and `focused` alone on `sp-select`/`sp-textarea`).
+    whose recipe supports them (`hovered`/`focused` only where the recipe has no
+    pressed state, and `focused` alone on `sp-select`/`sp-textarea`).
   - Sub-part slots matching `spectre-ui-astro`: `sp-pricing-card`
     `badge`/`price`/`description`/`header`/`footer`, `sp-testimonial`
     `quote`/`author-image`/`author-name`/`author-title`, and `sp-input`
@@ -335,8 +368,8 @@ Contract change type: additive
 
 - Dependencies are now `@phcdevworks/spectre-tokens` `^4.11.0` and
   `@phcdevworks/spectre-ui` `^5.3.0`. Checked `sp-checkbox` and `sp-radio`
-  controls now draw the upstream checkmark and dot; their visual baselines
-  were regenerated.
+  controls now draw the upstream checkmark and dot; their visual baselines were
+  regenerated.
 - `sp-modal` uses the shared focus-trap helpers that `sp-offcanvas` also uses;
   behavior is unchanged.
 
@@ -353,30 +386,29 @@ Contract change type: additive
   components. Only accepted `sp-*` utility classes reach the native badge
   element; the host class is untouched.
 - `sp-card` gains `accent`/`accentColor` (`accent-color` attribute) public
-  properties for an optional decorative edge-rail, backed by
-  `getCardClasses`'s `accent`/`accentColor` options
-  (`@phcdevworks/spectre-ui` 5.1.0). Omitting `accent` renders no rail and
-  leaves existing card output unchanged; an invalid `accent` or
-  `accentColor` value falls back to no rail / the `brand` default rather
-  than throwing.
+  properties for an optional decorative edge-rail, backed by `getCardClasses`'s
+  `accent`/`accentColor` options (`@phcdevworks/spectre-ui` 5.1.0). Omitting
+  `accent` renders no rail and leaves existing card output unchanged; an invalid
+  `accent` or `accentColor` value falls back to no rail / the `brand` default
+  rather than throwing.
 - Accent-rail parity sweep: `sp-nav`, `sp-footer`, `sp-modal`, `sp-toast`,
   `sp-tooltip`, `sp-dropdown` (applied to the menu), `sp-testimonial`, and
   `sp-pricing-card` all gain the same `accent`/`accentColor` (`accent-color`
   attribute) properties as `sp-card`, backed by each component's matching
   `spectre-ui` 5.2.0 recipe option. `sp-badge` gains the equivalent
-  `accentRail`/`accentRailColor` (`accent-rail`/`accent-rail-color`
-  attributes) properties instead — named distinctly because
-  `variant: 'accent'` already names badge's unrelated single-tone
-  brand-accent fill. All nine follow the same top/right/bottom/left edge and
-  neutral/brand/info/success/warning/danger/cta color contract; omission
-  renders no rail and an invalid value falls back rather than throwing.
+  `accentRail`/`accentRailColor` (`accent-rail`/`accent-rail-color` attributes)
+  properties instead — named distinctly because `variant: 'accent'` already
+  names badge's unrelated single-tone brand-accent fill. All nine follow the
+  same top/right/bottom/left edge and
+  neutral/brand/info/success/warning/danger/cta color contract; omission renders
+  no rail and an invalid value falls back rather than throwing.
 - `sp-dropdown` gains a `viewport` boolean property, backed by
   `getDropdownClasses`/`getDropdownMenuClasses`'s `viewport` option
   (`@phcdevworks/spectre-ui` 5.2.0): a third menu-width tier alongside the
-  default (trigger width) and `mega` (nearest positioned ancestor width)
-  that breaks the menu out to the full browser viewport width, fixing a wide
-  `mega` menu overflowing past the edge of a width-constrained nav. Takes
-  precedence over `mega` if both are set.
+  default (trigger width) and `mega` (nearest positioned ancestor width) that
+  breaks the menu out to the full browser viewport width, fixing a wide `mega`
+  menu overflowing past the edge of a width-constrained nav. Takes precedence
+  over `mega` if both are set.
 
 ### Changed
 
@@ -392,7 +424,8 @@ Contract change type: behavioral change
 ### Fixed
 
 - `sp-dropdown` no longer reprojects its own wrapper when content is appended
-  after rendering. Existing trigger and menu nodes survive appends and reconnection.
+  after rendering. Existing trigger and menu nodes survive appends and
+  reconnection.
 - `sp-tooltip` preserves its trigger and tooltip nodes when content is appended
   or the element reconnects and updates.
 - `sp-radio` synchronizes checked state only among same-named radios with the
@@ -429,9 +462,9 @@ Contract change type: additive
 
 ### Added
 
-- `sp-button` and `sp-badge` — `variant` now also accepts `'inverse'`,
-  surfacing `getButtonClasses()`'s `.sp-btn--inverse` and
-  `getBadgeClasses()`'s `.sp-badge--inverse`, published in `spectre-ui@5.0.0`.
+- `sp-button` and `sp-badge` — `variant` now also accepts `'inverse'`, surfacing
+  `getButtonClasses()`'s `.sp-btn--inverse` and `getBadgeClasses()`'s
+  `.sp-badge--inverse`, published in `spectre-ui@5.0.0`.
 - `sp-text` — `variant` now also accepts `'onInverse'`/`'onInverseMuted'`,
   surfacing `getTextClasses()`'s `.sp-text--on-inverse`/`-muted`, published in
   `spectre-ui@5.0.0`.
@@ -443,18 +476,18 @@ Contract change type: additive
   remain bare utility classes with no dedicated component — consistent with
   `.sp-prose`, they're applied via the existing `inner-class` prop rather than
   needing their own wrapper.
+
 - `sp-card` — `padded` now also accepts `'sm'`/`'md'`/`'lg'` (in addition to
   `boolean`), surfacing the `component.card.padding` size-scale token and the
   `getCardClasses()` change published in `spectre-ui@5.0.0`. `true`/`'md'`
   render the existing `.sp-card--padded` class (no visual change); `'sm'`/
   `'lg'` render new `.sp-card--padded-sm`/`-lg` classes. Requested by a
   downstream integration.
-- `sp-grid` — new `role` attribute/property, reflected directly onto the
-  native `<div>` container. Unblocks a table-shaped grid (e.g. a comparison
-  matrix) using `role="table"`; row/cell roles on projected children remain
-  the consumer's responsibility since `sp-grid` renders all light-DOM
-  children into a single native container. Requested by a downstream
-  integration.
+- `sp-grid` — new `role` attribute/property, reflected directly onto the native
+  `<div>` container. Unblocks a table-shaped grid (e.g. a comparison matrix)
+  using `role="table"`; row/cell roles on projected children remain the
+  consumer's responsibility since `sp-grid` renders all light-DOM children into
+  a single native container. Requested by a downstream integration.
 
 ### Changed
 
@@ -462,13 +495,12 @@ Contract change type: additive
 - Bumped `@phcdevworks/spectre-tokens` to `^4.7.0` and `@phcdevworks/spectre-ui`
   to `^5.0.0`. `spectre-ui@5.0.0` shipped two breaking recipe changes —
   `getCardClasses()`/`getSpinnerClasses()` now add their `padded`/`loading`
-  modifier class only when the option is explicitly passed instead of
-  defaulting it, and `getTestimonialClasses()` now defaults `variant` to
-  `'elevated'` (was `'outline'`) — neither requires a source change here:
-  `sp-card`, `sp-spinner`, and `sp-testimonial` already resolve their own
-  property defaults and pass explicit values into every recipe call, per
-  this repo's existing component-owns-defaults contract. Verified with the
-  full `npm run check` gate.
+  modifier class only when the option is explicitly passed instead of defaulting
+  it, and `getTestimonialClasses()` now defaults `variant` to `'elevated'` (was
+  `'outline'`) — neither requires a source change here: `sp-card`, `sp-spinner`,
+  and `sp-testimonial` already resolve their own property defaults and pass
+  explicit values into every recipe call, per this repo's existing
+  component-owns-defaults contract. Verified with the full `npm run check` gate.
 
 ## [1.17.0] - 2026-08-20
 
@@ -700,8 +732,7 @@ Contract change type: additive
 ### Added
 
 - `sp-footer` - thin wrapper backed by `getFooterClasses`. Supports `bordered`
-  and `full-width`. Closes the final gap identified by a downstream
-  integration.
+  and `full-width`. Closes the final gap identified by a downstream integration.
 
 ## [1.7.0] - 2026-07-02
 
@@ -746,9 +777,9 @@ Contract change type: additive
   Dispatches `sp-show` and `sp-hide`.
 
   These six close the remaining component-coverage gap identified by a
-  downstream integration, using its adapters as the reference for recipe
-  options and markup structure, with interactivity implemented as native Lit
-  element state rather than ported scripts.
+  downstream integration, using its adapters as the reference for recipe options
+  and markup structure, with interactivity implemented as native Lit element
+  state rather than ported scripts.
 
 ## [1.6.0] - 2026-07-01
 
@@ -776,11 +807,10 @@ Contract change type: additive
   `spectreStackBases`, `spectreStackDirections`, `SpectreStackAlign`,
   `SpectreStackBasis`, and `SpectreStackDirection`.
 
-  These four close part of the component-coverage gap identified by a
-  downstream integration, using its adapters as the reference for recipe
-  options and markup structure (interactivity, where applicable in later
-  additions, is implemented as native Lit element state rather than ported
-  scripts).
+  These four close part of the component-coverage gap identified by a downstream
+  integration, using its adapters as the reference for recipe options and markup
+  structure (interactivity, where applicable in later additions, is implemented
+  as native Lit element state rather than ported scripts).
 
 ### Fixed
 
@@ -1189,7 +1219,9 @@ Contract change type: N/A
 - Tightened property validation and control consistency for early public APIs.
 
 [unreleased]:
-  https://github.com/phcdevworks/spectre-components/compare/v1.25.0...HEAD
+  https://github.com/phcdevworks/spectre-components/compare/v1.26.0...HEAD
+[1.26.0]:
+  https://github.com/phcdevworks/spectre-components/compare/v1.25.0...v1.26.0
 [1.25.0]:
   https://github.com/phcdevworks/spectre-components/compare/v1.24.0...v1.25.0
 [1.24.0]:

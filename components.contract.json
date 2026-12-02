@@ -515,12 +515,16 @@
           "defineSpectreFooter",
           "SpectreFooterElement",
           "spectreFooterAppearances",
-          "spectreFooterSurfaces"
+          "spectreFooterSurfaces",
+          "spectreFooterAccentColors",
+          "spectreFooterLinkTones"
         ],
         "types": [
           "SpectreFooterProps",
           "SpectreFooterAppearance",
-          "SpectreFooterSurface"
+          "SpectreFooterSurface",
+          "SpectreFooterAccentColor",
+          "SpectreFooterLinkTone"
         ]
       },
       "contracts": {
@@ -562,8 +566,12 @@
       "entryPoint": "./nav",
       "distFile": "dist/nav.js",
       "exports": {
-        "values": ["defineSpectreNav", "SpectreNavElement"],
-        "types": ["SpectreNavProps"]
+        "values": [
+          "defineSpectreNav",
+          "SpectreNavElement",
+          "spectreNavLinkTones"
+        ],
+        "types": ["SpectreNavProps", "SpectreNavLinkTone"]
       },
       "contracts": {
         "renderMode": "light-dom",
@@ -969,9 +977,14 @@
         "values": [
           "defineSpectreSwitch",
           "SpectreSwitchElement",
-          "spectreSwitchSizes"
+          "spectreSwitchSizes",
+          "spectreSwitchTones"
         ],
-        "types": ["SpectreSwitchProps", "SpectreSwitchSize"]
+        "types": [
+          "SpectreSwitchProps",
+          "SpectreSwitchSize",
+          "SpectreSwitchTone"
+        ]
       },
       "contracts": {
         "renderMode": "light-dom",

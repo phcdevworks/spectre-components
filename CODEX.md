@@ -82,8 +82,8 @@ Audit sequence:
 4. `CONTRIBUTING.md` - human contributor workflow.
 5. `ROADMAP.md` - strategic direction and rationale.
 6. `TODO.md` - phased execution list.
-7. `CLAUDE.md`, `CODEX.md`, `JULES.md`, `GROK.md`, and `COPILOT.md` - agent-specific
-   workflow (authority hierarchy lives in `AGENTS.md`).
+7. `CLAUDE.md`, `CODEX.md`, `JULES.md`, `GROK.md`, and `COPILOT.md` -
+   agent-specific workflow (authority hierarchy lives in `AGENTS.md`).
 8. `CHANGELOG.md` - pending release notes and API classification.
 
 Do not move token meaning, CSS recipe ownership, app shells, routing, or
@@ -197,7 +197,9 @@ Use this checklist before cutting every release (tag + GitHub Release).
    remaining changelog content — `--notes` inline freeform text is never used,
    even for a short release. Keep the `v` prefix on the tag, but do not include
    the version or roadmap phase in the release title.
-8. `npm publish` is **not** run by Codex — that stays with Bradley Potts.
+8. `npm publish` is **not** run by Codex — that stays with Bradley Potts, who
+   runs the manual `Publish to npm` workflow from the Actions tab once the tag
+   is pushed.
 
 ### Handoff
 

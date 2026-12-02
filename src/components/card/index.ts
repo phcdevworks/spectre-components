@@ -1,6 +1,6 @@
 import {
-  spectreAccentColors,
-  type SpectreAccentColor,
+  spectreActionAccentColors,
+  type SpectreActionAccentColor,
   spectreAccentEdges,
   type SpectreAccentEdge,
   spectreCardVariants,
@@ -14,8 +14,8 @@ export {
 } from './sp-card'
 
 export {
-  spectreAccentColors as spectreCardAccentColors,
-  type SpectreAccentColor as SpectreCardAccentColor,
+  spectreActionAccentColors as spectreCardAccentColors,
+  type SpectreActionAccentColor as SpectreCardAccentColor,
   spectreAccentEdges as spectreCardAccentEdges,
   type SpectreAccentEdge as SpectreCardAccentEdge,
   spectreCardVariants,

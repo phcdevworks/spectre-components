@@ -1,6 +1,6 @@
 {
   "name": "@phcdevworks/spectre-components",
-  "version": "1.25.0",
+  "version": "1.26.0",
   "description": "@phcdevworks/spectre-components is the web-component layer of the Spectre system. It provides accessible, framework-independent interface components built on Spectre's shared design contracts.",
   "keywords": [
     "phcdevworks",
@@ -404,7 +404,8 @@
     "check:invariants": "node --experimental-strip-types scripts/check-invariants.ts",
     "check:version-sync": "node --experimental-strip-types scripts/check-readme-version.ts",
     "check:ecosystem": "spectre-manifest-validate spectre.manifest.json && spectre-manifest-check spectre.manifest.json .",
-    "test:browser": "playwright test --config playwright.browser.config.ts"
+    "test:browser": "playwright test --config playwright.browser.config.ts",
+    "prepublishOnly": "npm run check"
   },
   "publishConfig": {
     "access": "public"
@@ -413,29 +414,29 @@
     "typescript": "^5.0 || ^6.0 || ^7.0"
   },
   "dependencies": {
-    "@phcdevworks/spectre-tokens": "^4.15.0",
-    "@phcdevworks/spectre-ui": "^5.9.0",
+    "@phcdevworks/spectre-tokens": "^4.16.0",
+    "@phcdevworks/spectre-ui": "^5.10.0",
     "lit": "^3.3.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@phcdevworks/spectre-manifest": "^2.0.0",
-    "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.6",
-    "@typescript-eslint/eslint-plugin": "^8.73.0",
-    "@typescript-eslint/parser": "^8.73.0",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
     "@typescript/native": "npm:typescript@^7.0.2",
     "axe-core": "^4.14.1",
-    "eslint": "^10.15.0",
-    "globals": "^17.14.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "happy-dom": "^21.0.4",
     "jiti": "^2.7.0",
     "prettier": "^3.10.1",
     "tsup": "^9.0.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.73.0",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.1"
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   },
   "allowScripts": {
     "esbuild@0.28.2": true

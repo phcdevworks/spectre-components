@@ -543,6 +543,31 @@ const template = html`
       <sp-surface as="li" surface="subtle" selected>Selected item</sp-surface>
     </ul>
   </section>
+
+  <section>
+    <h2>Action colour (spectre-ui 5.10.0)</h2>
+    <sp-button variant="action">Primary action</sp-button>
+    <sp-button variant="actionOutline">Outline action</sp-button>
+    <sp-button variant="actionGhost">Ghost action</sp-button>
+    <sp-switch data-verify="switch-action" tone="action" checked
+      >Action switch</sp-switch
+    >
+    <sp-text variant="action">Action text</sp-text>
+    <sp-link href="#" tone="action">Action link</sp-link>
+    <sp-card accent="left" accent-color="action">Action rail card</sp-card>
+    <sp-nav aria-label="Action nav" link-tone="action" accent="bottom">
+      <a href="#" aria-current="page">Home</a>
+      <a href="#">Docs</a>
+    </sp-nav>
+    <sp-footer
+      data-verify="footer-action"
+      accent="top"
+      accent-color="action"
+      link-tone="action"
+    >
+      <a href="#">Footer link</a>
+    </sp-footer>
+  </section>
 `
 
 render(template, document.body)

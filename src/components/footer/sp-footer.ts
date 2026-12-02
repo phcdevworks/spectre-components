@@ -4,15 +4,17 @@ import { ifDefined } from 'lit/directives/if-defined.js'
 import { applyPartClasses } from '../../utils/parts'
 import { SpectreProjectableElement } from '../../utils/projectable'
 import {
-  isAccentColor,
+  isActionAccentColor,
   isAccentEdge,
   isFooterAppearance,
   isFooterSurface,
+  isLinkToneOption,
   sanitizeUtilityClasses,
-  type SpectreAccentColor,
+  type SpectreActionAccentColor,
   type SpectreAccentEdge,
   type SpectreFooterAppearance,
-  type SpectreFooterSurface
+  type SpectreFooterSurface,
+  type SpectreLinkToneOption
 } from '../../utils/form'
 
 import {
@@ -25,18 +27,20 @@ import {
   type FooterAccentColor,
   type FooterAccentEdge,
   type FooterAppearance,
+  type FooterLinkTone,
   type FooterSurface
 } from '@phcdevworks/spectre-ui'
 
 export interface SpectreFooterProps {
   accent?: SpectreAccentEdge | undefined
-  accentColor?: SpectreAccentColor | undefined
+  accentColor?: SpectreActionAccentColor | undefined
   appearance?: SpectreFooterAppearance | undefined
   ariaLabel?: string | null
   bordered?: boolean | undefined
   fullWidth?: boolean | undefined
   id?: string | null | undefined
   innerClass?: string | undefined
+  linkTone?: SpectreLinkToneOption | undefined
   surface?: SpectreFooterSurface | undefined
   title?: string | null | undefined
 }
@@ -52,15 +56,17 @@ export class SpectreFooterElement
     bordered: { type: Boolean, reflect: true },
     fullWidth: { attribute: 'full-width', type: Boolean, reflect: true },
     innerClass: { attribute: 'inner-class', type: String },
+    linkTone: { attribute: 'link-tone', type: String, reflect: true },
     surface: { type: String, reflect: true }
   }
 
   accent: SpectreAccentEdge | undefined = undefined
-  accentColor: SpectreAccentColor | undefined = undefined
+  accentColor: SpectreActionAccentColor | undefined = undefined
   appearance: SpectreFooterAppearance | undefined = 'dark'
   bordered: boolean | undefined = false
   fullWidth: boolean | undefined = false
   innerClass: string | undefined = undefined
+  linkTone: SpectreLinkToneOption | undefined = undefined
   surface: SpectreFooterSurface | undefined = undefined
 
   override get id(): string {
@@ -109,7 +115,7 @@ export class SpectreFooterElement
     if (
       changedProperties.has('accentColor') &&
       this.accentColor != null &&
-      !isAccentColor(this.accentColor)
+      !isActionAccentColor(this.accentColor)
     ) {
       this.accentColor = undefined
     }
@@ -118,6 +124,13 @@ export class SpectreFooterElement
       (this.appearance == null || !isFooterAppearance(this.appearance))
     ) {
       this.appearance = 'dark'
+    }
+    if (
+      changedProperties.has('linkTone') &&
+      this.linkTone != null &&
+      !isLinkToneOption(this.linkTone)
+    ) {
+      this.linkTone = undefined
     }
     if (
       changedProperties.has('surface') &&
@@ -145,6 +158,9 @@ export class SpectreFooterElement
       appearance: (this.appearance ?? 'dark') as FooterAppearance,
       bordered: this.bordered ?? false,
       fullWidth: this.fullWidth ?? false,
+      ...(this.linkTone !== undefined && {
+        linkTone: this.linkTone as FooterLinkTone
+      }),
       ...(this.surface !== undefined && {
         surface: this.surface as FooterSurface
       })

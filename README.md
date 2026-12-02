@@ -16,7 +16,7 @@ consume Spectre without a framework-specific adapter.
 | Project team           | `project-design`                    |
 | Repository role        | Spectre L3a Lit web component layer |
 | Package/artifact       | `@phcdevworks/spectre-components`   |
-| Current version/status | 1.25.0                              |
+| Current version/status | 1.26.0                              |
 
 ## Standard Workflow
 
@@ -334,31 +334,31 @@ when the button needs to navigate rather than submit/act.
 
 **Attributes**
 
-| Attribute          | Type                                                                                              | Default   | Description                                                                   |
-| ------------------ | ------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------- |
-| `variant`          | `primary \| secondary \| ghost \| danger \| success \| cta \| action \| accent \| accentOutline \| inverse` | `primary` | Visual style                                                                  |
-| `size`             | `sm \| md \| lg`                                                                                  | `md`      | Control size                                                                  |
-| `type`             | `button \| submit \| reset`                                                                       | `button`  | Native button type (ignored when rendered as a link)                          |
-| `href`             | string                                                                                            | —         | Renders `<a href>` instead of `<button>` (unless `disabled`/`loading`)        |
-| `target`           | `_blank \| _self \| _parent \| _top`                                                              | —         | Forwarded to the native `<a>` when `href` is set                              |
-| `rel`              | string                                                                                            | —         | Forwarded to the native `<a>` when `href` is set                              |
-| `label`            | string                                                                                            | —         | Text label (overridden by content projection)                                 |
-| `loading`          | boolean                                                                                           | `false`   | Busy state — disables the button/link and shows loading label                 |
-| `loading-label`    | string                                                                                            | `Loading` | Accessible text shown during loading                                          |
-| `disabled`         | boolean                                                                                           | `false`   | Disables the button; if `href` is also set, still renders `<button disabled>` |
-| `full-width`       | boolean                                                                                           | `false`   | Spans full container width                                                    |
-| `pill`             | boolean                                                                                           | `false`   | Pill / fully-rounded corners                                                  |
-| `compact`          | boolean                                                                                           | `false`   | Denser padding/height variant                                                 |
-| `inner-class`      | string                                                                                            | —         | Spectre utility classes applied to the native `<button>`/`<a>`                |
-| `name`             | string                                                                                            | —         | Form field name                                                               |
-| `value`            | string                                                                                            | `''`      | Submitted value                                                               |
-| `form`             | string                                                                                            | —         | Associates with a form by ID                                                  |
-| `autofocus`        | boolean                                                                                           | `false`   | Autofocus on page load                                                        |
-| `id`               | string                                                                                            | —         | Forwarded to the native element                                               |
-| `title`            | string                                                                                            | —         | Forwarded to the native element                                               |
-| `aria-label`       | string                                                                                            | —         | Forwarded to the native element                                               |
-| `aria-labelledby`  | string                                                                                            | —         | Forwarded to the native element                                               |
-| `aria-describedby` | string                                                                                            | —         | Forwarded to the native element                                               |
+| Attribute          | Type                                                                                                                                        | Default   | Description                                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------------------------------------------- |
+| `variant`          | `primary \| secondary \| ghost \| danger \| success \| cta \| action \| actionOutline \| actionGhost \| accent \| accentOutline \| inverse` | `primary` | Visual style; `actionOutline`/`actionGhost` are the outline and ghost shapes in the theme's action colour |
+| `size`             | `sm \| md \| lg`                                                                                                                            | `md`      | Control size                                                                                              |
+| `type`             | `button \| submit \| reset`                                                                                                                 | `button`  | Native button type (ignored when rendered as a link)                                                      |
+| `href`             | string                                                                                                                                      | —         | Renders `<a href>` instead of `<button>` (unless `disabled`/`loading`)                                    |
+| `target`           | `_blank \| _self \| _parent \| _top`                                                                                                        | —         | Forwarded to the native `<a>` when `href` is set                                                          |
+| `rel`              | string                                                                                                                                      | —         | Forwarded to the native `<a>` when `href` is set                                                          |
+| `label`            | string                                                                                                                                      | —         | Text label (overridden by content projection)                                                             |
+| `loading`          | boolean                                                                                                                                     | `false`   | Busy state — disables the button/link and shows loading label                                             |
+| `loading-label`    | string                                                                                                                                      | `Loading` | Accessible text shown during loading                                                                      |
+| `disabled`         | boolean                                                                                                                                     | `false`   | Disables the button; if `href` is also set, still renders `<button disabled>`                             |
+| `full-width`       | boolean                                                                                                                                     | `false`   | Spans full container width                                                                                |
+| `pill`             | boolean                                                                                                                                     | `false`   | Pill / fully-rounded corners                                                                              |
+| `compact`          | boolean                                                                                                                                     | `false`   | Denser padding/height variant                                                                             |
+| `inner-class`      | string                                                                                                                                      | —         | Spectre utility classes applied to the native `<button>`/`<a>`                                            |
+| `name`             | string                                                                                                                                      | —         | Form field name                                                                                           |
+| `value`            | string                                                                                                                                      | `''`      | Submitted value                                                                                           |
+| `form`             | string                                                                                                                                      | —         | Associates with a form by ID                                                                              |
+| `autofocus`        | boolean                                                                                                                                     | `false`   | Autofocus on page load                                                                                    |
+| `id`               | string                                                                                                                                      | —         | Forwarded to the native element                                                                           |
+| `title`            | string                                                                                                                                      | —         | Forwarded to the native element                                                                           |
+| `aria-label`       | string                                                                                                                                      | —         | Forwarded to the native element                                                                           |
+| `aria-labelledby`  | string                                                                                                                                      | —         | Forwarded to the native element                                                                           |
+| `aria-describedby` | string                                                                                                                                      | —         | Forwarded to the native element                                                                           |
 
 **Events** — native button/link events bubble normally (`click`, `focus`,
 `blur`).
@@ -607,18 +607,18 @@ Renders a `<div>` container backed by the Spectre card recipe.
 
 **Attributes**
 
-| Attribute                 | Type                                                              | Default    | Description                                                   |
-| ------------------------- | ----------------------------------------------------------------- | ---------- | ------------------------------------------------------------- |
-| `variant`                 | `elevated \| flat \| outline \| ghost`                            | `elevated` | Visual style                                                  |
-| `padded`                  | `boolean \| 'sm' \| 'md' \| 'lg'`                                 | `true`     | Card padding step; `false` opts out, `true`/`"md"` is default |
-| `accent`                  | `top \| right \| bottom \| left`                                  | —          | Optional decorative edge-rail; omitted renders no rail        |
-| `accent-color`            | `neutral \| brand \| info \| success \| warning \| danger \| cta` | `brand`    | Accent rail color; only applied when `accent` is set          |
-| `full-height`             | boolean                                                           | `false`    | Spans full container height                                   |
-| `interactive`             | boolean                                                           | `false`    | Applies interactive styling                                   |
-| `disabled`                | boolean                                                           | `false`    | Disabled visual state                                         |
-| `loading`                 | boolean                                                           | `false`    | Busy visual state                                             |
-| `inner-class`             | string                                                            | —          | Spectre utility classes applied to the native `<div>`         |
-| `id` / `title` / `aria-*` | string                                                            | —          | Forwarded to the native `<div>`                               |
+| Attribute                 | Type                                                                                  | Default    | Description                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------- |
+| `variant`                 | `elevated \| flat \| outline \| ghost`                                                | `elevated` | Visual style                                                  |
+| `padded`                  | `boolean \| 'sm' \| 'md' \| 'lg'`                                                     | `true`     | Card padding step; `false` opts out, `true`/`"md"` is default |
+| `accent`                  | `top \| right \| bottom \| left`                                                      | —          | Optional decorative edge-rail; omitted renders no rail        |
+| `accent-color`            | `neutral \| brand \| info \| success \| warning \| danger \| cta \| accent \| action` | `brand`    | Accent rail color; only applied when `accent` is set          |
+| `full-height`             | boolean                                                                               | `false`    | Spans full container height                                   |
+| `interactive`             | boolean                                                                               | `false`    | Applies interactive styling                                   |
+| `disabled`                | boolean                                                                               | `false`    | Disabled visual state                                         |
+| `loading`                 | boolean                                                                               | `false`    | Busy visual state                                             |
+| `inner-class`             | string                                                                                | —          | Spectre utility classes applied to the native `<div>`         |
+| `id` / `title` / `aria-*` | string                                                                                | —          | Forwarded to the native `<div>`                               |
 
 **Content projection** — children become the card content.
 
@@ -632,23 +632,25 @@ Renders a `<div>` icon container backed by the Spectre icon-box recipe.
 
 **Attributes**
 
-| Attribute                 | Type                                                                                                           | Default   | Description                     |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------- |
-| `variant`                 | `primary \| secondary \| ghost \| danger \| success \| warning \| info \| accent \| cta \| neutral \| outline` | `primary` | Visual style                    |
-| `size`                    | `sm \| md \| lg`                                                                                               | `md`      | Icon-box size                   |
-| `icon-size`               | `xs \| sm \| md \| lg \| xl \| 2xl \| 3xl`                                                                       | —         | Glyph size from `--sp-icon-*`; omitted keeps 1em of the box |
-| `disabled`                | boolean                                                                                                        | `false`   | Disabled visual state           |
-| `loading`                 | boolean                                                                                                        | `false`   | Busy visual state               |
-| `interactive`             | boolean                                                                                                        | `false`   | Applies interactive styling     |
-| `pill`                    | boolean                                                                                                        | `false`   | Pill / fully-rounded corners    |
-| `full-width`              | boolean                                                                                                        | `false`   | Spans full container width      |
-| `id` / `title` / `aria-*` | string                                                                                                         | —         | Forwarded to the native `<div>` |
+| Attribute                 | Type                                                                                                           | Default   | Description                                                 |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------- |
+| `variant`                 | `primary \| secondary \| ghost \| danger \| success \| warning \| info \| accent \| cta \| neutral \| outline` | `primary` | Visual style                                                |
+| `size`                    | `sm \| md \| lg`                                                                                               | `md`      | Icon-box size                                               |
+| `icon-size`               | `xs \| sm \| md \| lg \| xl \| 2xl \| 3xl`                                                                     | —         | Glyph size from `--sp-icon-*`; omitted keeps 1em of the box |
+| `disabled`                | boolean                                                                                                        | `false`   | Disabled visual state                                       |
+| `loading`                 | boolean                                                                                                        | `false`   | Busy visual state                                           |
+| `interactive`             | boolean                                                                                                        | `false`   | Applies interactive styling                                 |
+| `pill`                    | boolean                                                                                                        | `false`   | Pill / fully-rounded corners                                |
+| `full-width`              | boolean                                                                                                        | `false`   | Spans full container width                                  |
+| `id` / `title` / `aria-*` | string                                                                                                         | —         | Forwarded to the native `<div>`                             |
 
 **Content projection** — children become the icon-box content. Project an
 `sp-icon` to render a glyph by name:
 
 ```html
-<sp-icon-box icon-size="xl"><sp-icon name="shield-check"></sp-icon></sp-icon-box>
+<sp-icon-box icon-size="xl"
+  ><sp-icon name="shield-check"></sp-icon
+></sp-icon-box>
 ```
 
 **Internal target** — `[data-sp-icon-box-native]` selects the native `<div>`.
@@ -662,7 +664,11 @@ Renders an inline `<svg>` glyph by name from an icon set registered from
 only ships the icons it registers.
 
 ```ts
-import { defineSpectreIcon, registerIconSet, registerIcons } from '@phcdevworks/spectre-components/icon'
+import {
+  defineSpectreIcon,
+  registerIconSet,
+  registerIcons
+} from '@phcdevworks/spectre-components/icon'
 import * as lucide from '@phcdevworks/spectre-ui/icons'
 import { ShieldCheck } from '@phcdevworks/spectre-ui/icons'
 import * as faSolid from '@phcdevworks/spectre-ui/icons/fa-solid'
@@ -679,36 +685,34 @@ registerIconSet(faSolid) // filled icons, under set "fa-solid"
 ```
 
 `registerIconSet()` takes any `@phcdevworks/spectre-ui/icons` entry and
-registers it under its `iconSet.id`: `lucide` (outline, the default set),
-`mdi`, `brands`, `fa-solid`, `fa-regular`, or `fa-brands`. Names match
-case- and punctuation-insensitively (`shield-check`, `ShieldCheck`). Lucide
-icons use their export name; Material Design Icons drop the `mdi` prefix;
-Font Awesome icons use their `iconName`; Simple Icons brands use their
-`slug`. An `sp-icon` that connects before its set is registered renders once
-it is.
+registers it under its `iconSet.id`: `lucide` (outline, the default set), `mdi`,
+`brands`, `fa-solid`, `fa-regular`, or `fa-brands`. Names match case- and
+punctuation-insensitively (`shield-check`, `ShieldCheck`). Lucide icons use
+their export name; Material Design Icons drop the `mdi` prefix; Font Awesome
+icons use their `iconName`; Simple Icons brands use their `slug`. An `sp-icon`
+that connects before its set is registered renders once it is.
 
 **Attributes**
 
-| Attribute                 | Type                                         | Default  | Description                                                    |
-| ------------------------- | -------------------------------------------- | -------- | -------------------------------------------------------------- |
-| `name`                    | string                                       | —        | Icon name; an unknown name renders nothing                     |
-| `set`                     | string                                       | `lucide` | Registered set name                                            |
+| Attribute                 | Type                                       | Default  | Description                                                    |
+| ------------------------- | ------------------------------------------ | -------- | -------------------------------------------------------------- |
+| `name`                    | string                                     | —        | Icon name; an unknown name renders nothing                     |
+| `set`                     | string                                     | `lucide` | Registered set name                                            |
 | `size`                    | `xs \| sm \| md \| lg \| xl \| 2xl \| 3xl` | —        | `getIconSizeClasses` size; omitted follows the font size (1em) |
-| `label`                   | string                                       | —        | Accessible name; omitted renders the icon decorative           |
-| `id` / `title` / `aria-*` | string                                       | —        | Forwarded to the native `<svg>`; `title` renders `<title>`     |
+| `label`                   | string                                     | —        | Accessible name; omitted renders the icon decorative           |
+| `id` / `title` / `aria-*` | string                                     | —        | Forwarded to the native `<svg>`; `title` renders `<title>`     |
 
 **Accessibility** — decorative by default (`aria-hidden="true"`). A `label`,
 `aria-label`, or `aria-labelledby` renders `role="img"` with that name.
 
-**Colour** — outline icons stroke and filled icons fill with
-`currentColor`, so the surrounding text colour or `sp-icon-box` variant
-applies.
+**Colour** — outline icons stroke and filled icons fill with `currentColor`, so
+the surrounding text colour or `sp-icon-box` variant applies.
 
-**Licences** — the icon data lives in `@phcdevworks/spectre-ui` and its
-pinned dependencies, not in this package. Each entry's `iconSet.license`
-names its licence: Lucide (ISC), Material Design Icons (Apache-2.0), Font
-Awesome Free (icons CC BY 4.0, code MIT; attribution required), and Simple
-Icons (CC0-1.0, brand logos subject to their owners' trademark guidelines).
+**Licences** — the icon data lives in `@phcdevworks/spectre-ui` and its pinned
+dependencies, not in this package. Each entry's `iconSet.license` names its
+licence: Lucide (ISC), Material Design Icons (Apache-2.0), Font Awesome Free
+(icons CC BY 4.0, code MIT; attribution required), and Simple Icons (CC0-1.0,
+brand logos subject to their owners' trademark guidelines).
 
 **Internal target** — `[data-sp-icon-native]` selects the native `<svg>`.
 
@@ -716,8 +720,8 @@ Icons (CC0-1.0, brand logos subject to their owners' trademark guidelines).
 
 ### sp-rating
 
-Renders a read-only rating visualization with generated star spans. Each
-star draws a filled star glyph at 1em of the rating size, coloured by
+Renders a read-only rating visualization with generated star spans. Each star
+draws a filled star glyph at 1em of the rating size, coloured by
 `--sp-component-rating-star-filled` and `--sp-component-rating-star-empty`.
 
 **Attributes**
@@ -1079,16 +1083,17 @@ Renders a `<footer>` backed by the Spectre footer recipe.
 
 **Attributes**
 
-| Attribute                 | Type                                                              | Default | Description                                              |
-| ------------------------- | ----------------------------------------------------------------- | ------- | -------------------------------------------------------- |
-| `bordered`                | boolean                                                           | `false` | Adds a top border                                        |
-| `accent`                  | `top \| right \| bottom \| left`                                  | —       | Optional decorative edge-rail; omitted renders no rail   |
-| `accent-color`            | `neutral \| brand \| info \| success \| warning \| danger \| cta` | `brand` | Accent rail color; only applied when `accent` is set     |
-| `full-width`              | boolean                                                           | `false` | Spans full container width                               |
-| `appearance`              | `dark \| light \| system`                                         | `dark`  | Color palette; `system` follows `prefers-color-scheme`   |
-| `surface`                 | `page \| card \| subtle \| inverse \| hero \| action`            | —       | Paints the footer on a published surface role; `action` uses the theme's action colour (`data-spectre-action`) |
-| `inner-class`             | string                                                            | —       | Spectre utility classes applied to the native `<footer>` |
-| `id` / `title` / `aria-*` | string                                                            | —       | Forwarded to the native `<footer>`                       |
+| Attribute                 | Type                                                                                  | Default | Description                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------- |
+| `bordered`                | boolean                                                                               | `false` | Adds a top border                                                                                              |
+| `accent`                  | `top \| right \| bottom \| left`                                                      | —       | Optional decorative edge-rail; omitted renders no rail                                                         |
+| `accent-color`            | `neutral \| brand \| info \| success \| warning \| danger \| cta \| accent \| action` | `brand` | Accent rail color; only applied when `accent` is set                                                           |
+| `full-width`              | boolean                                                                               | `false` | Spans full container width                                                                                     |
+| `appearance`              | `dark \| light \| system`                                                             | `dark`  | Color palette; `system` follows the nearest `data-spectre-theme`, else `prefers-color-scheme`                  |
+| `link-tone`               | `default \| action`                                                                   | —       | `action` paints link and chip hovers in the theme's action colour                                              |
+| `surface`                 | `page \| card \| subtle \| inverse \| hero \| action`                                 | —       | Paints the footer on a published surface role; `action` uses the theme's action colour (`data-spectre-action`) |
+| `inner-class`             | string                                                                                | —       | Spectre utility classes applied to the native `<footer>`                                                       |
+| `id` / `title` / `aria-*` | string                                                                                | —       | Forwarded to the native `<footer>`                                                                             |
 
 `surface` changes only the background. Pair it with the `appearance` whose text
 palette suits it: `light` for `page`, `card`, and `subtle`, and the `dark`
@@ -1158,16 +1163,17 @@ Renders a `<nav>` backed by the Spectre nav recipe.
 
 **Attributes**
 
-| Attribute                 | Type                                                              | Default | Description                                            |
-| ------------------------- | ----------------------------------------------------------------- | ------- | ------------------------------------------------------ |
-| `bordered`                | boolean                                                           | `false` | Adds a bottom border                                   |
-| `accent`                  | `top \| right \| bottom \| left`                                  | —       | Optional decorative edge-rail; omitted renders no rail |
-| `accent-color`            | `neutral \| brand \| info \| success \| warning \| danger \| cta` | `brand` | Accent rail color; only applied when `accent` is set   |
-| `sticky`                  | boolean                                                           | `false` | Sticks the nav to the viewport                         |
-| `full-width`              | boolean                                                           | `false` | Spans full container width                             |
-| `align`                   | `start \| center \| end`                                          | —       | Horizontal alignment of nav content within the bar     |
-| `inner-class`             | string                                                            | —       | Spectre utility classes applied to the native `<nav>`  |
-| `id` / `title` / `aria-*` | string                                                            | —       | Forwarded to the native `<nav>`                        |
+| Attribute                 | Type                                                              | Default | Description                                                                 |
+| ------------------------- | ----------------------------------------------------------------- | ------- | --------------------------------------------------------------------------- |
+| `bordered`                | boolean                                                           | `false` | Adds a bottom border                                                        |
+| `accent`                  | `top \| right \| bottom \| left`                                  | —       | Optional decorative edge-rail; omitted renders no rail                      |
+| `accent-color`            | `neutral \| brand \| info \| success \| warning \| danger \| cta` | `brand` | Accent rail color; only applied when `accent` is set                        |
+| `link-tone`               | `default \| action`                                               | —       | `action` paints link hover and the active link in the theme's action colour |
+| `sticky`                  | boolean                                                           | `false` | Sticks the nav to the viewport                                              |
+| `full-width`              | boolean                                                           | `false` | Spans full container width                                                  |
+| `align`                   | `start \| center \| end`                                          | —       | Horizontal alignment of nav content within the bar                          |
+| `inner-class`             | string                                                            | —       | Spectre utility classes applied to the native `<nav>`                       |
+| `id` / `title` / `aria-*` | string                                                            | —       | Forwarded to the native `<nav>`                                             |
 
 **Content projection** — children become the nav content (links, brand mark,
 etc.).
@@ -1253,7 +1259,9 @@ opens, and a child with `slot="content"` gets the group content spacing.
 ```html
 <details slot="group">
   <summary>Guides</summary>
-  <div slot="content"><sp-sidebar-link href="/start">Start</sp-sidebar-link></div>
+  <div slot="content">
+    <sp-sidebar-link href="/start">Start</sp-sidebar-link>
+  </div>
 </details>
 ```
 
@@ -1310,12 +1318,12 @@ toggle, or leave both in place to control the same sidebar from two triggers.
 
 **Attributes**
 
-| Attribute                 | Type   | Default          | Description                                                                                      |
-| ------------------------- | ------ | ---------------- | ------------------------------------------------------------------------------------------------ |
-| `for`                     | string | —                | `id` of the target `sp-sidebar`'s native content (the id set on the `sp-sidebar` element itself) |
-| `label`                   | string | `Toggle sidebar` | Accessible label when no icon content is projected                                               |
-| `hovered` / `focused`     | boolean | `false`         | Forces the hover or focus look, for previews and visual tests                                    |
-| `id` / `title` / `aria-*` | string | —                | Forwarded to the native `<button>`                                                               |
+| Attribute                 | Type    | Default          | Description                                                                                      |
+| ------------------------- | ------- | ---------------- | ------------------------------------------------------------------------------------------------ |
+| `for`                     | string  | —                | `id` of the target `sp-sidebar`'s native content (the id set on the `sp-sidebar` element itself) |
+| `label`                   | string  | `Toggle sidebar` | Accessible label when no icon content is projected                                               |
+| `hovered` / `focused`     | boolean | `false`          | Forces the hover or focus look, for previews and visual tests                                    |
+| `id` / `title` / `aria-*` | string  | —                | Forwarded to the native `<button>`                                                               |
 
 **Content projection** — children become the button's icon content; falls back
 to a default `☰` glyph when empty.
@@ -1469,22 +1477,22 @@ switches with `level` while the recipe call and styling stay the same.
 
 **Attributes**
 
-| Attribute                 | Type                                                                                                                        | Default   | Description                                                                             |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------------------------- |
-| `level`                   | `h1 \| h2 \| h3 \| h4 \| h5 \| h6 \| p \| span`                                                                             | `p`       | Rendered element tag                                                                    |
-| `size`                    | `xs \| sm \| md \| lg \| xl \| 2xl` … `9xl`                                                                                 | `md`      | Text size scale                                                                         |
-| `variant`                 | `default \| muted \| subtle \| meta \| brand \| accent \| onInverse \| onInverseMuted \| onInverseBrand \| onInverseAccent` | `default` | Text color role; the `onSurface*` roles (including `onSurfaceAccent`) are also accepted |
-| `family`                  | `sans \| serif \| mono`                                                                                                     | —         | Optional font family override                                                           |
-| `transform`               | `none \| uppercase \| lowercase \| capitalize`                                                                              | —         | Optional text transform                                                                 |
-| `weight`                  | `400 \| 500 \| 600 \| 700 \| 800 \| 900`                                                                                    | —         | Token weight; overrides the size preset's weight                                        |
-| `leading`                 | `none \| tight \| snug \| normal \| relaxed \| loose`                                                                       | —         | Line height from the `--sp-leading-*` scale; overrides the size preset's                |
-| `font-size`               | `12 \| 14 \| 16 \| 18 \| 20 \| 24 \| 30 \| 36 \| 48 \| 60 \| 72 \| 96 \| 128`                                               | —         | Exact `--sp-font-size-*` step; overrides only the size preset's font size               |
-| `tracking`                | `tightest \| tighter \| tight \| normal \| wide \| wider \| widest`                                                         | —         | Letter spacing from the `--sp-tracking-*` scale                                         |
-| `decoration`              | `thin \| base \| thick`                                                                                                     | —         | Underline thickness                                                                     |
-| `underline-offset`        | `sm \| md \| lg`                                                                                                            | —         | Gap between the text and its underline                                                  |
-| `tabular-nums`            | boolean                                                                                                                     | `false`   | Tabular numerals for figures that update in place                                       |
-| `balance`                 | boolean                                                                                                                     | `false`   | Balanced line wrapping so a short headline does not end on an orphan                    |
-| `id` / `title` / `aria-*` | string                                                                                                                      | —         | Forwarded to the rendered native element                                                |
+| Attribute                 | Type                                                                                                                                  | Default   | Description                                                                             |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------------------------- |
+| `level`                   | `h1 \| h2 \| h3 \| h4 \| h5 \| h6 \| p \| span`                                                                                       | `p`       | Rendered element tag                                                                    |
+| `size`                    | `xs \| sm \| md \| lg \| xl \| 2xl` … `9xl`                                                                                           | `md`      | Text size scale                                                                         |
+| `variant`                 | `default \| muted \| subtle \| meta \| brand \| accent \| action \| onInverse \| onInverseMuted \| onInverseBrand \| onInverseAccent` | `default` | Text color role; the `onSurface*` roles (including `onSurfaceAccent`) are also accepted |
+| `family`                  | `sans \| serif \| mono`                                                                                                               | —         | Optional font family override                                                           |
+| `transform`               | `none \| uppercase \| lowercase \| capitalize`                                                                                        | —         | Optional text transform                                                                 |
+| `weight`                  | `400 \| 500 \| 600 \| 700 \| 800 \| 900`                                                                                              | —         | Token weight; overrides the size preset's weight                                        |
+| `leading`                 | `none \| tight \| snug \| normal \| relaxed \| loose`                                                                                 | —         | Line height from the `--sp-leading-*` scale; overrides the size preset's                |
+| `font-size`               | `12 \| 14 \| 16 \| 18 \| 20 \| 24 \| 30 \| 36 \| 48 \| 60 \| 72 \| 96 \| 128`                                                         | —         | Exact `--sp-font-size-*` step; overrides only the size preset's font size               |
+| `tracking`                | `tightest \| tighter \| tight \| normal \| wide \| wider \| widest`                                                                   | —         | Letter spacing from the `--sp-tracking-*` scale                                         |
+| `decoration`              | `thin \| base \| thick`                                                                                                               | —         | Underline thickness                                                                     |
+| `underline-offset`        | `sm \| md \| lg`                                                                                                                      | —         | Gap between the text and its underline                                                  |
+| `tabular-nums`            | boolean                                                                                                                               | `false`   | Tabular numerals for figures that update in place                                       |
+| `balance`                 | boolean                                                                                                                               | `false`   | Balanced line wrapping so a short headline does not end on an orphan                    |
+| `id` / `title` / `aria-*` | string                                                                                                                                | —         | Forwarded to the rendered native element                                                |
 
 `weight`, `leading`, and the other typography overrides (`font-size`,
 `tracking`, `decoration`, `underline-offset`, `tabular-nums`, `balance`) apply
@@ -1847,15 +1855,16 @@ Setting `current` to the step count marks every step done.
 Renders a native `<input type="checkbox" role="switch">` inside a `<label>`,
 backed by the Spectre switch recipe. It submits with its form like a checkbox.
 
-| Attribute                 | Type             | Default | Description                                  |
-| ------------------------- | ---------------- | ------- | -------------------------------------------- |
-| `checked`                 | boolean          | `false` | On/off state; follows user toggles           |
-| `size`                    | `sm \| md \| lg` | `md`    | Track size                                   |
-| `label`                   | string           | —       | Visible label when no children are projected |
-| `name` / `value` / `form` | string           | —       | Native form participation (`value` is `on`)  |
-| `disabled` / `required`   | boolean          | `false` | Native constraints                           |
-| `focused`                 | boolean          | `false` | Forced focus look (see Shared Conventions)   |
-| `id` / `title` / `aria-*` | string           | —       | Forwarded to the native input                |
+| Attribute                 | Type                | Default   | Description                                                    |
+| ------------------------- | ------------------- | --------- | -------------------------------------------------------------- |
+| `checked`                 | boolean             | `false`   | On/off state; follows user toggles                             |
+| `size`                    | `sm \| md \| lg`    | `md`      | Track size                                                     |
+| `tone`                    | `default \| action` | `default` | `action` paints the checked track in the theme's action colour |
+| `label`                   | string              | —         | Visible label when no children are projected                   |
+| `name` / `value` / `form` | string              | —         | Native form participation (`value` is `on`)                    |
+| `disabled` / `required`   | boolean             | `false`   | Native constraints                                             |
+| `focused`                 | boolean             | `false`   | Forced focus look (see Shared Conventions)                     |
+| `id` / `title` / `aria-*` | string              | —         | Forwarded to the native input                                  |
 
 **Content projection** — children become the label text.
 
@@ -2038,10 +2047,10 @@ padding, backed by `getCardBleedClasses`.
 Wraps authored long-form HTML (headings, lists, code, quotes, rules) in the
 Spectre prose surface. An `aria-label` also makes it a labelled region.
 
-| Attribute        | Type    | Default | Description                                              |
-| ---------------- | ------- | ------- | -------------------------------------------------------- |
-| `accent-markers` | boolean | `false` | Colours list markers with the accent role, not the muted |
-| `size`           | `md \| lg \| xl` | — | Body text size from the `--sp-font-*` preset; omitted inherits the surrounding size |
+| Attribute        | Type             | Default | Description                                                                         |
+| ---------------- | ---------------- | ------- | ----------------------------------------------------------------------------------- |
+| `accent-markers` | boolean          | `false` | Colours list markers with the accent role, not the muted                            |
+| `size`           | `md \| lg \| xl` | —       | Body text size from the `--sp-font-*` preset; omitted inherits the surrounding size |
 
 Element roles from `spectre-ui` 5.5.0 apply inside it automatically: `<del>`,
 `<ins>`, `<s>`, `<dl>`, `<figcaption>`, `<caption>`, bold weights, link
@@ -2113,15 +2122,15 @@ it arrives:
 A blockquote or pull quote with an attribution, backed by `getQuoteClasses` and
 its text and attribution part recipes.
 
-| Attribute                 | Type                                                                        | Default  | Description                                              |
-| ------------------------- | --------------------------------------------------------------------------- | -------- | -------------------------------------------------------- |
-| `size`                    | `sm \| md \| lg \| xl`                                                      | `md`     | Type scale of the quoted text; `xl` is a large statement |
-| `surface`                 | `plain \| subtle \| inverse`                                                | `plain`  | `subtle` and `inverse` add a padded panel                |
-| `accent`                  | `none \| edge \| mark`                                                      | `edge`   | Leading rail, decorative quote mark, or the neutral rule |
+| Attribute                 | Type                                                                                  | Default  | Description                                              |
+| ------------------------- | ------------------------------------------------------------------------------------- | -------- | -------------------------------------------------------- |
+| `size`                    | `sm \| md \| lg \| xl`                                                                | `md`     | Type scale of the quoted text; `xl` is a large statement |
+| `surface`                 | `plain \| subtle \| inverse`                                                          | `plain`  | `subtle` and `inverse` add a padded panel                |
+| `accent`                  | `none \| edge \| mark`                                                                | `edge`   | Leading rail, decorative quote mark, or the neutral rule |
 | `accent-color`            | `neutral \| brand \| info \| success \| warning \| danger \| cta \| accent \| action` | `accent` | Rail and mark tone                                       |
-| `align`                   | `start \| center`                                                           | `start`  | Text alignment                                           |
-| `cite`                    | string                                                                      | —        | Source URL, forwarded to the native `<blockquote>`       |
-| `id` / `title` / `aria-*` | string                                                                      | —        | Forwarded to the native `<figure>`                       |
+| `align`                   | `start \| center`                                                                     | `start`  | Text alignment                                           |
+| `cite`                    | string                                                                                | —        | Source URL, forwarded to the native `<blockquote>`       |
+| `id` / `title` / `aria-*` | string                                                                                | —        | Forwarded to the native `<figure>`                       |
 
 Unslotted content becomes the quoted text inside a `<blockquote>`. The `avatar`,
 `name`, `role`, and `organization` slots build a `<figcaption>`; role and
@@ -2150,13 +2159,13 @@ statement in running content.
 A single metric for stat rails, metric cards, and case-study figures, backed by
 `getStatClasses` and its figure, unit, and label part recipes.
 
-| Attribute                 | Type                         | Default | Description                                                 |
-| ------------------------- | ---------------------------- | ------- | ----------------------------------------------------------- |
-| `size`                    | `sm \| md \| lg \| xl`       | `md`    | Type scale of the figure                                    |
-| `align`                   | `start \| center \| end`     | `start` | Alignment of the figure and label                           |
-| `surface`                 | `page \| surface \| inverse` | `page`  | What the stat sits on; picks the text roles and unit accent |
+| Attribute                 | Type                         | Default  | Description                                                                               |
+| ------------------------- | ---------------------------- | -------- | ----------------------------------------------------------------------------------------- |
+| `size`                    | `sm \| md \| lg \| xl`       | `md`     | Type scale of the figure                                                                  |
+| `align`                   | `start \| center \| end`     | `start`  | Alignment of the figure and label                                                         |
+| `surface`                 | `page \| surface \| inverse` | `page`   | What the stat sits on; picks the text roles and unit accent                               |
 | `unit-tone`               | `accent \| action`           | `accent` | Unit colour; `action` uses the theme's action colour (an `inverse` stat keeps its accent) |
-| `id` / `title` / `aria-*` | string                       | —       | Forwarded to the native `<div>`                             |
+| `id` / `title` / `aria-*` | string                       | —        | Forwarded to the native `<div>`                                                           |
 
 Unslotted content is the figure, which uses tabular numerals. The `unit` slot
 follows it in the accent colour, and the `label` slot renders beneath. An
@@ -2210,15 +2219,15 @@ elements you author, for example `sp-text` presets.
 
 An inline text link backed by `getLinkClasses`.
 
-| Attribute                 | Type                    | Default   | Description                                       |
-| ------------------------- | ----------------------- | --------- | ------------------------------------------------- |
-| `href`                    | string                  | —         | Link destination                                  |
-| `tone`                    | `default \| onInverse`  | `default` | `onInverse` for a link on an inverse surface      |
-| `decoration`              | `thin \| base \| thick` | —         | Overrides the default thin underline              |
-| `underline-offset`        | `sm \| md \| lg`        | —         | Overrides the default `md` underline offset       |
-| `current`                 | boolean                 | `false`   | Marks the current page with `aria-current="page"` |
-| `target` / `rel`          | string                  | —         | Forwarded to the native `<a>`                     |
-| `id` / `title` / `aria-*` | string                  | —         | Forwarded to the native `<a>`                     |
+| Attribute                 | Type                             | Default   | Description                                                                                   |
+| ------------------------- | -------------------------------- | --------- | --------------------------------------------------------------------------------------------- |
+| `href`                    | string                           | —         | Link destination                                                                              |
+| `tone`                    | `default \| onInverse \| action` | `default` | `onInverse` for a link on an inverse surface; `action` keeps one action colour in every state |
+| `decoration`              | `thin \| base \| thick`          | —         | Overrides the default thin underline                                                          |
+| `underline-offset`        | `sm \| md \| lg`                 | —         | Overrides the default `md` underline offset                                                   |
+| `current`                 | boolean                          | `false`   | Marks the current page with `aria-current="page"`                                             |
+| `target` / `rel`          | string                           | —         | Forwarded to the native `<a>`                                                                 |
+| `id` / `title` / `aria-*` | string                           | —         | Forwarded to the native `<a>`                                                                 |
 
 ```html
 <p>Read the <sp-link href="/docs" underline-offset="lg">docs</sp-link>.</p>
@@ -2450,6 +2459,12 @@ their matching types
 `spectreTextTrackings`, `spectreTextDecorations`, `spectreTextUnderlineOffsets`
 with their matching types, plus `SpectreGridColumnsOptions` and
 `SpectreGridResponsiveColumns`
+
+**spectre-ui 5.10.0 parity**: `spectreSwitchTones`, `spectreNavLinkTones`,
+`spectreFooterLinkTones`, and `spectreFooterAccentColors` with their matching
+types; `spectreCardAccentColors`, `spectreButtonVariants`,
+`spectreTextVariants`, and `spectreLinkTones` now list `action` (and
+`actionOutline`/`actionGhost` for buttons)
 
 **Utility recipes** (re-exported unchanged from `@phcdevworks/spectre-ui`, root
 entry only): `getSpacingClasses`, `getLayoutClasses`, `getColorClasses`,
