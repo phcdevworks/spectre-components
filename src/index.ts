@@ -68,6 +68,9 @@ import { defineSpectreSectionHead } from './components/section-head'
 import { defineSpectreLink } from './components/link'
 import { defineSpectreDivider } from './components/divider'
 import { defineSpectreSurface } from './components/surface'
+import { defineSpectrePattern } from './components/pattern'
+import { defineSpectreShimmerText } from './components/shimmer-text'
+import { defineSpectreThemeSwitch } from './components/theme-switch'
 
 export function defineSpectreComponents(): void {
   defineSpectreButton()
@@ -137,4 +140,7 @@ export function defineSpectreComponents(): void {
   defineSpectreLink()
   defineSpectreDivider()
   defineSpectreSurface()
+  defineSpectrePattern()
+  defineSpectreShimmerText()
+  defineSpectreThemeSwitch()
 }

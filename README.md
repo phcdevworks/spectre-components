@@ -16,7 +16,7 @@ consume Spectre without a framework-specific adapter.
 | Project team           | `project-design`                    |
 | Repository role        | Spectre L3a Lit web component layer |
 | Package/artifact       | `@phcdevworks/spectre-components`   |
-| Current version/status | 1.26.0                              |
+| Current version/status | 1.27.0                              |
 
 ## Standard Workflow
 
@@ -1477,28 +1477,33 @@ switches with `level` while the recipe call and styling stay the same.
 
 **Attributes**
 
-| Attribute                 | Type                                                                                                                                  | Default   | Description                                                                             |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------------------------- |
-| `level`                   | `h1 \| h2 \| h3 \| h4 \| h5 \| h6 \| p \| span`                                                                                       | `p`       | Rendered element tag                                                                    |
-| `size`                    | `xs \| sm \| md \| lg \| xl \| 2xl` … `9xl`                                                                                           | `md`      | Text size scale                                                                         |
-| `variant`                 | `default \| muted \| subtle \| meta \| brand \| accent \| action \| onInverse \| onInverseMuted \| onInverseBrand \| onInverseAccent` | `default` | Text color role; the `onSurface*` roles (including `onSurfaceAccent`) are also accepted |
-| `family`                  | `sans \| serif \| mono`                                                                                                               | —         | Optional font family override                                                           |
-| `transform`               | `none \| uppercase \| lowercase \| capitalize`                                                                                        | —         | Optional text transform                                                                 |
-| `weight`                  | `400 \| 500 \| 600 \| 700 \| 800 \| 900`                                                                                              | —         | Token weight; overrides the size preset's weight                                        |
-| `leading`                 | `none \| tight \| snug \| normal \| relaxed \| loose`                                                                                 | —         | Line height from the `--sp-leading-*` scale; overrides the size preset's                |
-| `font-size`               | `12 \| 14 \| 16 \| 18 \| 20 \| 24 \| 30 \| 36 \| 48 \| 60 \| 72 \| 96 \| 128`                                                         | —         | Exact `--sp-font-size-*` step; overrides only the size preset's font size               |
-| `tracking`                | `tightest \| tighter \| tight \| normal \| wide \| wider \| widest`                                                                   | —         | Letter spacing from the `--sp-tracking-*` scale                                         |
-| `decoration`              | `thin \| base \| thick`                                                                                                               | —         | Underline thickness                                                                     |
-| `underline-offset`        | `sm \| md \| lg`                                                                                                                      | —         | Gap between the text and its underline                                                  |
-| `tabular-nums`            | boolean                                                                                                                               | `false`   | Tabular numerals for figures that update in place                                       |
-| `balance`                 | boolean                                                                                                                               | `false`   | Balanced line wrapping so a short headline does not end on an orphan                    |
-| `id` / `title` / `aria-*` | string                                                                                                                                | —         | Forwarded to the rendered native element                                                |
+| Attribute                 | Type                                                                                                                                                | Default   | Description                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------------------------- |
+| `level`                   | `h1 \| h2 \| h3 \| h4 \| h5 \| h6 \| p \| span`                                                                                                     | `p`       | Rendered element tag                                                                    |
+| `size`                    | `xs \| sm \| md \| lg \| xl \| 2xl` … `9xl`                                                                                                         | `md`      | Text size scale                                                                         |
+| `variant`                 | `default \| muted \| subtle \| meta \| brand \| accent \| action \| actionRail \| onInverse \| onInverseMuted \| onInverseBrand \| onInverseAccent` | `default` | Text color role; the `onSurface*` roles (including `onSurfaceAccent`) are also accepted |
+| `family`                  | `sans \| serif \| mono \| heading \| body`                                                                                                          | —         | Optional font family override                                                           |
+| `transform`               | `none \| uppercase \| lowercase \| capitalize`                                                                                                      | —         | Optional text transform                                                                 |
+| `weight`                  | `400 \| 500 \| 600 \| 700 \| 800 \| 900`                                                                                                            | —         | Token weight; overrides the size preset's weight                                        |
+| `leading`                 | `none \| tight \| snug \| normal \| relaxed \| loose`                                                                                               | —         | Line height from the `--sp-leading-*` scale; overrides the size preset's                |
+| `font-size`               | `12 \| 14 \| 16 \| 18 \| 20 \| 24 \| 30 \| 36 \| 48 \| 60 \| 72 \| 96 \| 128`                                                                       | —         | Exact `--sp-font-size-*` step; overrides only the size preset's font size               |
+| `tracking`                | `tightest \| tighter \| tight \| normal \| wide \| wider \| widest`                                                                                 | —         | Letter spacing from the `--sp-tracking-*` scale                                         |
+| `decoration`              | `thin \| base \| thick`                                                                                                                             | —         | Underline thickness                                                                     |
+| `underline-offset`        | `sm \| md \| lg`                                                                                                                                    | —         | Gap between the text and its underline                                                  |
+| `tabular-nums`            | boolean                                                                                                                                             | `false`   | Tabular numerals for figures that update in place                                       |
+| `balance`                 | boolean                                                                                                                                             | `false`   | Balanced line wrapping so a short headline does not end on an orphan                    |
+| `pretty`                  | boolean                                                                                                                                             | `false`   | `text-wrap: pretty`, so running text does not end on a lone word                        |
+| `break-anywhere`          | boolean                                                                                                                                             | `false`   | `overflow-wrap: anywhere`, for long unbroken strings                                    |
+| `gradient`                | boolean                                                                                                                                             | `false`   | Paints the text with the action gradient                                                |
+| `id` / `title` / `aria-*` | string                                                                                                                                              | —         | Forwarded to the rendered native element                                                |
 
 `weight`, `leading`, and the other typography overrides (`font-size`,
-`tracking`, `decoration`, `underline-offset`, `tabular-nums`, `balance`) apply
-to the text recipe only; a `preset` sets its own type. The `accent` variants are
-for eyebrows and short accents; a child theme re-points the single
-`text.*.accent` role.
+`tracking`, `decoration`, `underline-offset`, `tabular-nums`, `balance`,
+`pretty`, `break-anywhere`, `gradient`) apply to the text recipe only; a
+`preset` sets its own type. The `accent` variants are for eyebrows and short
+accents; a child theme re-points the single `text.*.accent` role. The `heading`
+and `body` families read the theme's role families, for a wordmark that should
+look like a heading without being one.
 
 **Inline line box** — with `level="span"` the host renders as
 `display: contents`, so the native `<span>` takes its line box from its own size
@@ -2047,10 +2052,11 @@ padding, backed by `getCardBleedClasses`.
 Wraps authored long-form HTML (headings, lists, code, quotes, rules) in the
 Spectre prose surface. An `aria-label` also makes it a labelled region.
 
-| Attribute        | Type             | Default | Description                                                                         |
-| ---------------- | ---------------- | ------- | ----------------------------------------------------------------------------------- |
-| `accent-markers` | boolean          | `false` | Colours list markers with the accent role, not the muted                            |
-| `size`           | `md \| lg \| xl` | —       | Body text size from the `--sp-font-*` preset; omitted inherits the surrounding size |
+| Attribute        | Type                | Default | Description                                                                                                   |
+| ---------------- | ------------------- | ------- | ------------------------------------------------------------------------------------------------------------- |
+| `accent-markers` | boolean             | `false` | Colours list markers with the accent role, not the muted                                                      |
+| `size`           | `md \| lg \| xl`    | —       | Body text size from the `--sp-font-*` preset; omitted inherits the surrounding size                           |
+| `link-tone`      | `default \| action` | —       | `action` paints plain links (an `<a>` without a class) in the theme action colour; unknown values are dropped |
 
 Element roles from `spectre-ui` 5.5.0 apply inside it automatically: `<del>`,
 `<ins>`, `<s>`, `<dl>`, `<figcaption>`, `<caption>`, bold weights, link
@@ -2281,6 +2287,94 @@ wins.
 
 ---
 
+### sp-pattern
+
+A decorative pattern background from the `spectre-ui` 5.11.0 pattern layer,
+backed by `getPatternClasses`. The tile is a CSS mask filled with
+`currentColor`, so there is no inline SVG and no per-instance id; any number can
+share a page. The native element is `aria-hidden` and fills the box you give the
+host.
+
+| Attribute      | Type                                                                                                                                                                         | Default | Description                                                          |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------- |
+| `pattern`      | `dots \| grid \| cross \| plus \| diagonal \| horizontal \| vertical \| checker \| zigzag \| waves \| topographic \| circuit \| hexagons \| triangles \| isometric \| noise` | `dots`  | The tile; unknown values fall back to `dots`                         |
+| `density`      | `sm \| md \| lg \| xl`                                                                                                                                                       | `md`    | Tile size from `--sp-pattern-cell-*`                                 |
+| `weight`       | `sm \| md \| lg`                                                                                                                                                             | `md`    | Dot radius and line weight (dots, grid, horizontal, vertical)        |
+| `opacity`      | `subtle \| muted \| strong`                                                                                                                                                  | `muted` | Paint strength from `--sp-pattern-opacity-*`                         |
+| `fade`         | `radial \| top \| right \| bottom \| left \| topLeft \| topRight \| bottomLeft \| bottomRight`                                                                               | —       | Fade mask through `getFadeClasses`                                   |
+| `shimmer`      | boolean                                                                                                                                                                      | `false` | Sweeps a band across the pattern; stops for `prefers-reduced-motion` |
+| `variant`      | an `sp-text` variant                                                                                                                                                         | —       | Colours the tile with a text role, such as `actionRail`              |
+| `color`        | a palette colour (`blue-500`, …)                                                                                                                                             | —       | Colours the tile with a palette hue; unknown values are dropped      |
+| `inner-class`  | string                                                                                                                                                                       | —       | Spectre utility classes on the native element                        |
+| `id` / `title` | string                                                                                                                                                                       | —       | Forwarded to the native element                                      |
+
+```html
+<sp-pattern
+  pattern="dots"
+  fade="radial"
+  variant="actionRail"
+  shimmer
+  inner-class="sp-absolute sp-inset-0"
+></sp-pattern>
+```
+
+**Internal target** — `[data-sp-pattern-native]` selects the native `<div>`.
+
+---
+
+### sp-shimmer-text
+
+`sp-text` with the `spectre-ui` 5.11.0 text shimmer
+(`getShimmerClasses({ target: 'text' })`). It takes every `sp-text` attribute
+and defaults to `level="span"`. The shimmer stops for reduced motion and shows
+plain text in forced-colors mode.
+
+```html
+<sp-shimmer-text level="p" size="9xl" gradient>404</sp-shimmer-text>
+```
+
+**Internal target** — `[data-sp-text-native]` selects the rendered native
+element.
+
+---
+
+### sp-theme-switch
+
+An `sp-switch` that sets `data-spectre-theme` on `<html>`, saves the choice in
+`localStorage`, and follows the OS theme until the visitor chooses. Every theme
+switch on the page, and in other tabs, stays in step. It takes every `sp-switch`
+attribute, plus:
+
+| Attribute     | Type   | Default         | Description                       |
+| ------------- | ------ | --------------- | --------------------------------- |
+| `storage-key` | string | `spectre-theme` | The `localStorage` key to save to |
+
+With no `label`, `aria-label`, `aria-labelledby`, or projected label, the input
+is labelled "Dark theme".
+
+`getSpectreThemeScript(storageKey?)` returns the matching inline script body.
+Put it in a `<script>` in `<head>` so a saved choice applies before first paint
+and the page never flashes the OS theme first:
+
+```html
+<head>
+  <script>
+    ;(() => {
+      try {
+        const t = localStorage.getItem('spectre-theme')
+        if (t === 'light' || t === 'dark')
+          document.documentElement.dataset.spectreTheme = t
+      } catch {}
+    })()
+  </script>
+</head>
+<sp-theme-switch size="sm" tone="action"></sp-theme-switch>
+```
+
+**Internal target** — `[data-sp-switch-native]` selects the native input.
+
+---
+
 ### Shared conventions (spectre-ui 5.3.0 parity)
 
 **Forced interaction states** — components whose recipe supports them accept
@@ -2466,13 +2560,22 @@ types; `spectreCardAccentColors`, `spectreButtonVariants`,
 `spectreTextVariants`, and `spectreLinkTones` now list `action` (and
 `actionOutline`/`actionGhost` for buttons)
 
+**spectre-ui 5.11.0 parity**: `defineSpectrePattern`,
+`defineSpectreShimmerText`, `defineSpectreThemeSwitch`, their element classes
+and `*Props` interfaces; `getSpectreThemeScript` and `spectreThemeStorageKey`;
+and `spectrePatternNames`, `spectrePatternDensities`, `spectrePatternWeights`,
+`spectrePatternOpacities`, `spectreFades`, and `spectreProseLinkTones` with
+their matching types; `spectreTextVariants` lists `actionRail` and
+`spectreTextFamilies` lists `heading` and `body`
+
 **Utility recipes** (re-exported unchanged from `@phcdevworks/spectre-ui`, root
 entry only): `getSpacingClasses`, `getLayoutClasses`, `getColorClasses`,
 `getPaletteClasses`, `getBorderClasses`, `getShadowClasses`,
 `getOpacityClasses`, `getZIndexClasses`, `getIconSizeClasses`,
 `getAspectRatioClasses`, `getElevationClasses`, `getMotionClasses`,
-`getChartColorClasses`, `spectreThemeModes`, and `spectreDensityModes`, with
-their option and scale types
+`getChartColorClasses`, `getPatternClasses`, `getFadeClasses`,
+`getShimmerClasses`, `getPrintClasses`, `spectreThemeModes`, and
+`spectreDensityModes`, with their option and scale types
 
 ```ts
 import { getSpacingClasses } from '@phcdevworks/spectre-components'
@@ -2484,74 +2587,77 @@ surface.innerClass = getSpacingClasses({ p: 8 })
 
 Each entry point registers only that component and exports only its surface:
 
-| Entry point                | Registers                 | Key exports                                                                                             |
-| -------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `.../button`               | `sp-button`               | `defineSpectreButton`, `SpectreButtonElement`, button constants and types                               |
-| `.../input`                | `sp-input`                | `defineSpectreInput`, `SpectreInputElement`, input constants and types                                  |
-| `.../textarea`             | `sp-textarea`             | `defineSpectreTextarea`, `SpectreTextareaElement`, `SpectreTextareaProps`                               |
-| `.../select`               | `sp-select`               | `defineSpectreSelect`, `SpectreSelectElement`, `SpectreSelectProps`                                     |
-| `.../checkbox`             | `sp-checkbox`             | `defineSpectreCheckbox`, `SpectreCheckboxElement`, `SpectreCheckboxProps`                               |
-| `.../radio`                | `sp-radio`                | `defineSpectreRadio`, `SpectreRadioElement`, `SpectreRadioProps`                                        |
-| `.../label`                | `sp-label`                | `defineSpectreLabel`, `SpectreLabelElement`, `SpectreLabelProps`                                        |
-| `.../fieldset`             | `sp-fieldset`             | `defineSpectreFieldset`, `SpectreFieldsetElement`, `SpectreFieldsetProps`                               |
-| `.../badge`                | `sp-badge`                | `defineSpectreBadge`, `SpectreBadgeElement`, badge constants and types                                  |
-| `.../card`                 | `sp-card`                 | `defineSpectreCard`, `SpectreCardElement`, card constants and types                                     |
-| `.../icon-box`             | `sp-icon-box`             | `defineSpectreIconBox`, `SpectreIconBoxElement`, icon-box constants and types                           |
-| `.../icon`                 | `sp-icon`                 | `defineSpectreIcon`, `SpectreIconElement`, `registerIcons`, `registerIconSet`, icon constants and types |
-| `.../rating`               | `sp-rating`               | `defineSpectreRating`, `SpectreRatingElement`, rating constants and types                               |
-| `.../testimonial`          | `sp-testimonial`          | `defineSpectreTestimonial`, `SpectreTestimonialElement`, testimonial constants and types                |
-| `.../alert`                | `sp-alert`                | `defineSpectreAlert`, `SpectreAlertElement`, alert constants and types                                  |
-| `.../avatar`               | `sp-avatar`               | `defineSpectreAvatar`, `SpectreAvatarElement`, avatar constants and types                               |
-| `.../spinner`              | `sp-spinner`              | `defineSpectreSpinner`, `SpectreSpinnerElement`, spinner constants and types                            |
-| `.../tag`                  | `sp-tag`                  | `defineSpectreTag`, `SpectreTagElement`, tag constants and types                                        |
-| `.../pricing-card`         | `sp-pricing-card`         | `defineSpectrePricingCard`, `SpectrePricingCardElement`, `SpectrePricingCardProps`                      |
-| `.../container`            | `sp-container`            | `defineSpectreContainer`, `SpectreContainerElement`, container constants and types                      |
-| `.../grid`                 | `sp-grid`                 | `defineSpectreGrid`, `SpectreGridElement`, grid constants and types                                     |
-| `.../section`              | `sp-section`              | `defineSpectreSection`, `SpectreSectionElement`, `SpectreSectionProps`                                  |
-| `.../stack`                | `sp-stack`                | `defineSpectreStack`, `SpectreStackElement`, stack constants and types                                  |
-| `.../nav`                  | `sp-nav`                  | `defineSpectreNav`, `SpectreNavElement`, `SpectreNavProps`                                              |
-| `.../nav-item`             | `sp-nav-item`             | `defineSpectreNavItem`, `SpectreNavItemElement`, `SpectreNavItemProps`                                  |
-| `.../sidebar`              | `sp-sidebar`              | `defineSpectreSidebar`, `SpectreSidebarElement`, `SpectreSidebarProps`                                  |
-| `.../sidebar-link`         | `sp-sidebar-link`         | `defineSpectreSidebarLink`, `SpectreSidebarLinkElement`, `SpectreSidebarLinkProps`                      |
-| `.../sidebar-toggle`       | `sp-sidebar-toggle`       | `defineSpectreSidebarToggle`, `SpectreSidebarToggleElement`, `SpectreSidebarToggleProps`                |
-| `.../dropdown`             | `sp-dropdown`             | `defineSpectreDropdown`, `SpectreDropdownElement`, dropdown constants and types                         |
-| `.../footer`               | `sp-footer`               | `defineSpectreFooter`, `SpectreFooterElement`, `SpectreFooterProps`                                     |
-| `.../footer-link`          | `sp-footer-link`          | `defineSpectreFooterLink`, `SpectreFooterLinkElement`, `SpectreFooterLinkProps`                         |
-| `.../footer-chip`          | `sp-footer-chip`          | `defineSpectreFooterChip`, `SpectreFooterChipElement`, `SpectreFooterChipProps`                         |
-| `.../modal`                | `sp-modal`                | `defineSpectreModal`, `SpectreModalElement`, `SpectreModalProps`                                        |
-| `.../toast`                | `sp-toast`                | `defineSpectreToast`, `SpectreToastElement`, toast constants and types                                  |
-| `.../tooltip`              | `sp-tooltip`              | `defineSpectreTooltip`, `SpectreTooltipElement`, tooltip constants and types                            |
-| `.../tabs`                 | `sp-tabs`                 | `defineSpectreTabs`, `SpectreTabsElement`, tabs constants and types                                     |
-| `.../tab-panel`            | `sp-tab-panel`            | `defineSpectreTabPanel`, `SpectreTabPanelElement`, `SpectreTabPanelProps`                               |
-| `.../accordion`            | `sp-accordion`            | `defineSpectreAccordion`, `SpectreAccordionElement`, `SpectreAccordionProps`                            |
-| `.../accordion-item`       | `sp-accordion-item`       | `defineSpectreAccordionItem`, `SpectreAccordionItemElement`, `SpectreAccordionItemProps`                |
-| `.../breadcrumb`           | `sp-breadcrumb`           | `defineSpectreBreadcrumb`, `SpectreBreadcrumbElement`, `SpectreBreadcrumbProps`                         |
-| `.../list-group`           | `sp-list-group`           | `defineSpectreListGroup`, `SpectreListGroupElement`, `SpectreListGroupProps`                            |
-| `.../list-group-item`      | `sp-list-group-item`      | `defineSpectreListGroupItem`, `SpectreListGroupItemElement`, `SpectreListGroupItemProps`                |
-| `.../offcanvas`            | `sp-offcanvas`            | `defineSpectreOffcanvas`, `SpectreOffcanvasElement`, offcanvas constants and types                      |
-| `.../carousel`             | `sp-carousel`             | `defineSpectreCarousel`, `SpectreCarouselElement`, `SpectreCarouselProps`                               |
-| `.../table`                | `sp-table`                | `defineSpectreTable`, `SpectreTableElement`, table constants and types                                  |
-| `.../pagination`           | `sp-pagination`           | `defineSpectrePagination`, `SpectrePaginationElement`, pagination constants and types                   |
-| `.../stepper`              | `sp-stepper`              | `defineSpectreStepper`, `SpectreStepperElement`, stepper constants and types                            |
-| `.../card-bleed`           | `sp-card-bleed`           | `defineSpectreCardBleed`, `SpectreCardBleedElement`, `SpectreCardBleedProps`                            |
-| `.../prose`                | `sp-prose`                | `defineSpectreProse`, `SpectreProseElement`, `SpectreProseProps`                                        |
-| `.../progress`             | `sp-progress`             | `defineSpectreProgress`, `SpectreProgressElement`, progress constants and types                         |
-| `.../switch`               | `sp-switch`               | `defineSpectreSwitch`, `SpectreSwitchElement`, switch constants and types                               |
-| `.../range`                | `sp-range`                | `defineSpectreRange`, `SpectreRangeElement`, `SpectreRangeProps`                                        |
-| `.../file-input`           | `sp-file-input`           | `defineSpectreFileInput`, `SpectreFileInputElement`, file-input constants and types                     |
-| `.../external-auth-button` | `sp-external-auth-button` | `defineSpectreExternalAuthButton`, `SpectreExternalAuthButtonElement`, `SpectreExternalAuthButtonProps` |
-| `.../choice-card`          | `sp-choice-card`          | `defineSpectreChoiceCard`, `SpectreChoiceCardElement`, `SpectreChoiceCardProps`                         |
-| `.../input-group`          | `sp-input-group`          | `defineSpectreInputGroup`, `SpectreInputGroupElement`, `SpectreInputGroupProps`                         |
-| `.../popover`              | `sp-popover`              | `defineSpectrePopover`, `SpectrePopoverElement`, popover constants and types                            |
-| `.../datepicker`           | `sp-datepicker`           | `defineSpectreDatepicker`, `SpectreDatepickerElement`, `SpectreDatepickerProps`                         |
-| `.../logo-cloud`           | `sp-logo-cloud`           | `defineSpectreLogoCloud`, `SpectreLogoCloudElement`, logo-cloud constants and types                     |
-| `.../skeleton`             | `sp-skeleton`             | `defineSpectreSkeleton`, `SpectreSkeletonElement`, skeleton constants and types                         |
-| `.../quote`                | `sp-quote`                | `defineSpectreQuote`, `SpectreQuoteElement`, quote constants and types                                  |
-| `.../stat`                 | `sp-stat`                 | `defineSpectreStat`, `SpectreStatElement`, stat constants and types                                     |
-| `.../section-head`         | `sp-section-head`         | `defineSpectreSectionHead`, `SpectreSectionHeadElement`, section-head constants and types               |
-| `.../link`                 | `sp-link`                 | `defineSpectreLink`, `SpectreLinkElement`, link constants and types                                     |
-| `.../divider`              | `sp-divider`              | `defineSpectreDivider`, `SpectreDividerElement`, `SpectreDividerProps`                                  |
-| `.../surface`              | `sp-surface`              | `defineSpectreSurface`, `SpectreSurfaceElement`, surface constants and types                            |
+| Entry point                | Registers                 | Key exports                                                                                                |
+| -------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `.../button`               | `sp-button`               | `defineSpectreButton`, `SpectreButtonElement`, button constants and types                                  |
+| `.../input`                | `sp-input`                | `defineSpectreInput`, `SpectreInputElement`, input constants and types                                     |
+| `.../textarea`             | `sp-textarea`             | `defineSpectreTextarea`, `SpectreTextareaElement`, `SpectreTextareaProps`                                  |
+| `.../select`               | `sp-select`               | `defineSpectreSelect`, `SpectreSelectElement`, `SpectreSelectProps`                                        |
+| `.../checkbox`             | `sp-checkbox`             | `defineSpectreCheckbox`, `SpectreCheckboxElement`, `SpectreCheckboxProps`                                  |
+| `.../radio`                | `sp-radio`                | `defineSpectreRadio`, `SpectreRadioElement`, `SpectreRadioProps`                                           |
+| `.../label`                | `sp-label`                | `defineSpectreLabel`, `SpectreLabelElement`, `SpectreLabelProps`                                           |
+| `.../fieldset`             | `sp-fieldset`             | `defineSpectreFieldset`, `SpectreFieldsetElement`, `SpectreFieldsetProps`                                  |
+| `.../badge`                | `sp-badge`                | `defineSpectreBadge`, `SpectreBadgeElement`, badge constants and types                                     |
+| `.../card`                 | `sp-card`                 | `defineSpectreCard`, `SpectreCardElement`, card constants and types                                        |
+| `.../icon-box`             | `sp-icon-box`             | `defineSpectreIconBox`, `SpectreIconBoxElement`, icon-box constants and types                              |
+| `.../icon`                 | `sp-icon`                 | `defineSpectreIcon`, `SpectreIconElement`, `registerIcons`, `registerIconSet`, icon constants and types    |
+| `.../rating`               | `sp-rating`               | `defineSpectreRating`, `SpectreRatingElement`, rating constants and types                                  |
+| `.../testimonial`          | `sp-testimonial`          | `defineSpectreTestimonial`, `SpectreTestimonialElement`, testimonial constants and types                   |
+| `.../alert`                | `sp-alert`                | `defineSpectreAlert`, `SpectreAlertElement`, alert constants and types                                     |
+| `.../avatar`               | `sp-avatar`               | `defineSpectreAvatar`, `SpectreAvatarElement`, avatar constants and types                                  |
+| `.../spinner`              | `sp-spinner`              | `defineSpectreSpinner`, `SpectreSpinnerElement`, spinner constants and types                               |
+| `.../tag`                  | `sp-tag`                  | `defineSpectreTag`, `SpectreTagElement`, tag constants and types                                           |
+| `.../pricing-card`         | `sp-pricing-card`         | `defineSpectrePricingCard`, `SpectrePricingCardElement`, `SpectrePricingCardProps`                         |
+| `.../container`            | `sp-container`            | `defineSpectreContainer`, `SpectreContainerElement`, container constants and types                         |
+| `.../grid`                 | `sp-grid`                 | `defineSpectreGrid`, `SpectreGridElement`, grid constants and types                                        |
+| `.../section`              | `sp-section`              | `defineSpectreSection`, `SpectreSectionElement`, `SpectreSectionProps`                                     |
+| `.../stack`                | `sp-stack`                | `defineSpectreStack`, `SpectreStackElement`, stack constants and types                                     |
+| `.../nav`                  | `sp-nav`                  | `defineSpectreNav`, `SpectreNavElement`, `SpectreNavProps`                                                 |
+| `.../nav-item`             | `sp-nav-item`             | `defineSpectreNavItem`, `SpectreNavItemElement`, `SpectreNavItemProps`                                     |
+| `.../sidebar`              | `sp-sidebar`              | `defineSpectreSidebar`, `SpectreSidebarElement`, `SpectreSidebarProps`                                     |
+| `.../sidebar-link`         | `sp-sidebar-link`         | `defineSpectreSidebarLink`, `SpectreSidebarLinkElement`, `SpectreSidebarLinkProps`                         |
+| `.../sidebar-toggle`       | `sp-sidebar-toggle`       | `defineSpectreSidebarToggle`, `SpectreSidebarToggleElement`, `SpectreSidebarToggleProps`                   |
+| `.../dropdown`             | `sp-dropdown`             | `defineSpectreDropdown`, `SpectreDropdownElement`, dropdown constants and types                            |
+| `.../footer`               | `sp-footer`               | `defineSpectreFooter`, `SpectreFooterElement`, `SpectreFooterProps`                                        |
+| `.../footer-link`          | `sp-footer-link`          | `defineSpectreFooterLink`, `SpectreFooterLinkElement`, `SpectreFooterLinkProps`                            |
+| `.../footer-chip`          | `sp-footer-chip`          | `defineSpectreFooterChip`, `SpectreFooterChipElement`, `SpectreFooterChipProps`                            |
+| `.../modal`                | `sp-modal`                | `defineSpectreModal`, `SpectreModalElement`, `SpectreModalProps`                                           |
+| `.../toast`                | `sp-toast`                | `defineSpectreToast`, `SpectreToastElement`, toast constants and types                                     |
+| `.../tooltip`              | `sp-tooltip`              | `defineSpectreTooltip`, `SpectreTooltipElement`, tooltip constants and types                               |
+| `.../tabs`                 | `sp-tabs`                 | `defineSpectreTabs`, `SpectreTabsElement`, tabs constants and types                                        |
+| `.../tab-panel`            | `sp-tab-panel`            | `defineSpectreTabPanel`, `SpectreTabPanelElement`, `SpectreTabPanelProps`                                  |
+| `.../accordion`            | `sp-accordion`            | `defineSpectreAccordion`, `SpectreAccordionElement`, `SpectreAccordionProps`                               |
+| `.../accordion-item`       | `sp-accordion-item`       | `defineSpectreAccordionItem`, `SpectreAccordionItemElement`, `SpectreAccordionItemProps`                   |
+| `.../breadcrumb`           | `sp-breadcrumb`           | `defineSpectreBreadcrumb`, `SpectreBreadcrumbElement`, `SpectreBreadcrumbProps`                            |
+| `.../list-group`           | `sp-list-group`           | `defineSpectreListGroup`, `SpectreListGroupElement`, `SpectreListGroupProps`                               |
+| `.../list-group-item`      | `sp-list-group-item`      | `defineSpectreListGroupItem`, `SpectreListGroupItemElement`, `SpectreListGroupItemProps`                   |
+| `.../offcanvas`            | `sp-offcanvas`            | `defineSpectreOffcanvas`, `SpectreOffcanvasElement`, offcanvas constants and types                         |
+| `.../carousel`             | `sp-carousel`             | `defineSpectreCarousel`, `SpectreCarouselElement`, `SpectreCarouselProps`                                  |
+| `.../table`                | `sp-table`                | `defineSpectreTable`, `SpectreTableElement`, table constants and types                                     |
+| `.../pagination`           | `sp-pagination`           | `defineSpectrePagination`, `SpectrePaginationElement`, pagination constants and types                      |
+| `.../stepper`              | `sp-stepper`              | `defineSpectreStepper`, `SpectreStepperElement`, stepper constants and types                               |
+| `.../card-bleed`           | `sp-card-bleed`           | `defineSpectreCardBleed`, `SpectreCardBleedElement`, `SpectreCardBleedProps`                               |
+| `.../prose`                | `sp-prose`                | `defineSpectreProse`, `SpectreProseElement`, `SpectreProseProps`                                           |
+| `.../progress`             | `sp-progress`             | `defineSpectreProgress`, `SpectreProgressElement`, progress constants and types                            |
+| `.../switch`               | `sp-switch`               | `defineSpectreSwitch`, `SpectreSwitchElement`, switch constants and types                                  |
+| `.../range`                | `sp-range`                | `defineSpectreRange`, `SpectreRangeElement`, `SpectreRangeProps`                                           |
+| `.../file-input`           | `sp-file-input`           | `defineSpectreFileInput`, `SpectreFileInputElement`, file-input constants and types                        |
+| `.../external-auth-button` | `sp-external-auth-button` | `defineSpectreExternalAuthButton`, `SpectreExternalAuthButtonElement`, `SpectreExternalAuthButtonProps`    |
+| `.../choice-card`          | `sp-choice-card`          | `defineSpectreChoiceCard`, `SpectreChoiceCardElement`, `SpectreChoiceCardProps`                            |
+| `.../input-group`          | `sp-input-group`          | `defineSpectreInputGroup`, `SpectreInputGroupElement`, `SpectreInputGroupProps`                            |
+| `.../popover`              | `sp-popover`              | `defineSpectrePopover`, `SpectrePopoverElement`, popover constants and types                               |
+| `.../datepicker`           | `sp-datepicker`           | `defineSpectreDatepicker`, `SpectreDatepickerElement`, `SpectreDatepickerProps`                            |
+| `.../logo-cloud`           | `sp-logo-cloud`           | `defineSpectreLogoCloud`, `SpectreLogoCloudElement`, logo-cloud constants and types                        |
+| `.../skeleton`             | `sp-skeleton`             | `defineSpectreSkeleton`, `SpectreSkeletonElement`, skeleton constants and types                            |
+| `.../quote`                | `sp-quote`                | `defineSpectreQuote`, `SpectreQuoteElement`, quote constants and types                                     |
+| `.../stat`                 | `sp-stat`                 | `defineSpectreStat`, `SpectreStatElement`, stat constants and types                                        |
+| `.../section-head`         | `sp-section-head`         | `defineSpectreSectionHead`, `SpectreSectionHeadElement`, section-head constants and types                  |
+| `.../link`                 | `sp-link`                 | `defineSpectreLink`, `SpectreLinkElement`, link constants and types                                        |
+| `.../divider`              | `sp-divider`              | `defineSpectreDivider`, `SpectreDividerElement`, `SpectreDividerProps`                                     |
+| `.../surface`              | `sp-surface`              | `defineSpectreSurface`, `SpectreSurfaceElement`, surface constants and types                               |
+| `.../pattern`              | `sp-pattern`              | `defineSpectrePattern`, `SpectrePatternElement`, pattern and fade constants and types                      |
+| `.../shimmer-text`         | `sp-shimmer-text`         | `defineSpectreShimmerText`, `SpectreShimmerTextElement`, `SpectreShimmerTextProps`                         |
+| `.../theme-switch`         | `sp-theme-switch`         | `defineSpectreThemeSwitch`, `SpectreThemeSwitchElement`, `getSpectreThemeScript`, `spectreThemeStorageKey` |
 
 Size constants are shared between input, textarea, and select. Import
 `spectreInputSizes` / `SpectreInputSize` from `.../input` when needed alongside

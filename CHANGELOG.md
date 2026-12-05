@@ -6,6 +6,55 @@ reflects package releases published to npm.
 
 ## [Unreleased]
 
+## [1.27.0] - 2026-12-05
+
+**Release Title:** Patterns and Theme Controls
+
+Contract change type: additive
+
+### Added
+
+- Full `@phcdevworks/spectre-ui` 5.11.0 parity, matching `spectre-ui-astro`
+  4.16.0:
+  - `sp-pattern` renders the decorative pattern layer: an `aria-hidden` element
+    on `getPatternClasses` (`pattern`, `density`, `weight`, `opacity`), with
+    `fade` through `getFadeClasses`, `shimmer` through
+    `getShimmerClasses({ target: 'pattern' })`, and colour through `variant` (a
+    text role, such as `actionRail`) or `color` (a palette hue). Unknown
+    patterns fall back to `dots`; other unknown values are dropped.
+  - `sp-shimmer-text` is `sp-text` with the upstream text shimmer
+    (`getShimmerClasses({ target: 'text' })`), defaulting to an inline `<span>`.
+    It stops for reduced motion and shows plain text in forced-colors mode.
+  - `sp-theme-switch`, an `sp-switch` that sets `data-spectre-theme` on
+    `<html>`, saves the choice in `localStorage` (`storage-key`, default
+    `spectre-theme`), and follows the OS theme until the visitor chooses.
+    Switches on one page, and in other tabs, stay in step. It is labelled "Dark
+    theme" when no label is given. `getSpectreThemeScript(storageKey?)` returns
+    the matching inline `<head>` script body that applies a saved choice before
+    first paint.
+  - `sp-text` `pretty`, `break-anywhere`, and `gradient`; `family="heading"` and
+    `family="body"`; and `variant="actionRail"`.
+  - `sp-prose` `link-tone` (`default` | `action`) paints plain links in the
+    theme action colour. Unknown values are dropped.
+  - `getPatternClasses`, `getFadeClasses`, `getShimmerClasses`, and
+    `getPrintClasses` re-exported from the root with their option and scale
+    types (`PatternName`, `PatternDensity`, `PatternWeight`, `PatternOpacity`,
+    `Fade`, `ShimmerTarget`, `ProseLinkTone`, and the `*RecipeOptions`
+    interfaces).
+- New exports: `spectrePatternNames`, `spectrePatternDensities`,
+  `spectrePatternWeights`, `spectrePatternOpacities`, `spectreFades`, and
+  `spectreProseLinkTones` with their matching types, and
+  `spectreThemeStorageKey`. New `./pattern`, `./shimmer-text`, and
+  `./theme-switch` subpath entry points.
+
+### Changed
+
+- `@phcdevworks/spectre-ui` is now `^5.11.0` and `@phcdevworks/spectre-tokens`
+  `^4.17.0`, for the decorative pattern layer and the role font families.
+  Consumers also pick up the upstream `[hidden]` rule, base `text-wrap: pretty`,
+  and accordion panels that print open, with no component change.
+- Development dependencies refreshed.
+
 ## [1.26.0] - 2026-12-02
 
 **Release Title:** Action Theme Parity
@@ -1219,7 +1268,9 @@ Contract change type: N/A
 - Tightened property validation and control consistency for early public APIs.
 
 [unreleased]:
-  https://github.com/phcdevworks/spectre-components/compare/v1.26.0...HEAD
+  https://github.com/phcdevworks/spectre-components/compare/v1.27.0...HEAD
+[1.27.0]:
+  https://github.com/phcdevworks/spectre-components/compare/v1.26.0...v1.27.0
 [1.26.0]:
   https://github.com/phcdevworks/spectre-components/compare/v1.25.0...v1.26.0
 [1.25.0]:

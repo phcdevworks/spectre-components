@@ -936,9 +936,14 @@
         "values": [
           "defineSpectreProse",
           "SpectreProseElement",
-          "spectreProseSizes"
+          "spectreProseSizes",
+          "spectreProseLinkTones"
         ],
-        "types": ["SpectreProseProps", "SpectreProseSize"]
+        "types": [
+          "SpectreProseProps",
+          "SpectreProseSize",
+          "SpectreProseLinkTone"
+        ]
       },
       "contracts": {
         "renderMode": "light-dom",
@@ -1277,6 +1282,68 @@
         "renderMode": "light-dom",
         "shadowDomApproved": false
       }
+    },
+    {
+      "tag": "sp-pattern",
+      "elementClass": "SpectrePatternElement",
+      "entryPoint": "./pattern",
+      "distFile": "dist/pattern.js",
+      "exports": {
+        "values": [
+          "defineSpectrePattern",
+          "SpectrePatternElement",
+          "spectreFades",
+          "spectrePatternDensities",
+          "spectrePatternNames",
+          "spectrePatternOpacities",
+          "spectrePatternWeights"
+        ],
+        "types": [
+          "SpectrePatternProps",
+          "SpectreFade",
+          "SpectrePatternDensity",
+          "SpectrePatternName",
+          "SpectrePatternOpacity",
+          "SpectrePatternWeight"
+        ]
+      },
+      "contracts": {
+        "renderMode": "light-dom",
+        "shadowDomApproved": false
+      }
+    },
+    {
+      "tag": "sp-shimmer-text",
+      "elementClass": "SpectreShimmerTextElement",
+      "entryPoint": "./shimmer-text",
+      "distFile": "dist/shimmer-text.js",
+      "exports": {
+        "values": ["defineSpectreShimmerText", "SpectreShimmerTextElement"],
+        "types": ["SpectreShimmerTextProps"]
+      },
+      "contracts": {
+        "renderMode": "light-dom",
+        "shadowDomApproved": false
+      }
+    },
+    {
+      "tag": "sp-theme-switch",
+      "elementClass": "SpectreThemeSwitchElement",
+      "entryPoint": "./theme-switch",
+      "distFile": "dist/theme-switch.js",
+      "exports": {
+        "values": [
+          "defineSpectreThemeSwitch",
+          "SpectreThemeSwitchElement",
+          "getSpectreThemeScript",
+          "spectreThemeStorageKey"
+        ],
+        "types": ["SpectreThemeSwitchProps"]
+      },
+      "contracts": {
+        "renderMode": "light-dom",
+        "shadowDomApproved": false
+      }
     }
   ],
   "rootEntry": {
@@ -1290,12 +1357,16 @@
         "getChartColorClasses",
         "getColorClasses",
         "getElevationClasses",
+        "getFadeClasses",
         "getIconSizeClasses",
         "getLayoutClasses",
         "getMotionClasses",
         "getOpacityClasses",
         "getPaletteClasses",
+        "getPatternClasses",
+        "getPrintClasses",
         "getShadowClasses",
+        "getShimmerClasses",
         "getSpacingClasses",
         "getZIndexClasses",
         "spectreDensityModes",

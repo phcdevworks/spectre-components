@@ -98,7 +98,10 @@
         "./section-head",
         "./link",
         "./divider",
-        "./surface"
+        "./surface",
+        "./pattern",
+        "./shimmer-text",
+        "./theme-switch"
       ],
       "dependencies": [
         "@phcdevworks/spectre-tokens",

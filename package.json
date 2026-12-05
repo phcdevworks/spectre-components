@@ -1,6 +1,6 @@
 {
   "name": "@phcdevworks/spectre-components",
-  "version": "1.26.0",
+  "version": "1.27.0",
   "description": "@phcdevworks/spectre-components is the web-component layer of the Spectre system. It provides accessible, framework-independent interface components built on Spectre's shared design contracts.",
   "keywords": [
     "phcdevworks",
@@ -377,6 +377,21 @@
       "types": "./dist/surface.d.ts",
       "import": "./dist/surface.js",
       "require": "./dist/surface.cjs"
+    },
+    "./pattern": {
+      "types": "./dist/pattern.d.ts",
+      "import": "./dist/pattern.js",
+      "require": "./dist/pattern.cjs"
+    },
+    "./shimmer-text": {
+      "types": "./dist/shimmer-text.d.ts",
+      "import": "./dist/shimmer-text.js",
+      "require": "./dist/shimmer-text.cjs"
+    },
+    "./theme-switch": {
+      "types": "./dist/theme-switch.d.ts",
+      "import": "./dist/theme-switch.js",
+      "require": "./dist/theme-switch.cjs"
     }
   },
   "files": [
@@ -414,8 +429,8 @@
     "typescript": "^5.0 || ^6.0 || ^7.0"
   },
   "dependencies": {
-    "@phcdevworks/spectre-tokens": "^4.16.0",
-    "@phcdevworks/spectre-ui": "^5.10.0",
+    "@phcdevworks/spectre-tokens": "^4.17.0",
+    "@phcdevworks/spectre-ui": "^5.11.0",
     "lit": "^3.3.3"
   },
   "devDependencies": {
@@ -431,7 +446,7 @@
     "globals": "^17.15.0",
     "happy-dom": "^21.0.4",
     "jiti": "^2.7.0",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "tsup": "^9.0.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.74.0",

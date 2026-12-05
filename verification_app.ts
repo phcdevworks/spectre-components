@@ -545,6 +545,29 @@ const template = html`
   </section>
 
   <section>
+    <h2>Patterns and theme (spectre-ui 5.11.0)</h2>
+    <sp-surface
+      data-verify="pattern"
+      surface="subtle"
+      inner-class="sp-relative sp-p-8"
+    >
+      <sp-pattern
+        pattern="dots"
+        fade="radial"
+        variant="actionRail"
+        shimmer
+        inner-class="sp-absolute sp-inset-0"
+      ></sp-pattern>
+      <sp-shimmer-text level="p" size="5xl" gradient>404</sp-shimmer-text>
+    </sp-surface>
+    <sp-text pretty break-anywhere family="heading">Wordmark</sp-text>
+    <sp-prose link-tone="action"
+      ><p>A <a href="#">plain link</a>.</p></sp-prose
+    >
+    <sp-theme-switch data-verify="theme-switch" size="sm"></sp-theme-switch>
+  </section>
+
+  <section>
     <h2>Action colour (spectre-ui 5.10.0)</h2>
     <sp-button variant="action">Primary action</sp-button>
     <sp-button variant="actionOutline">Outline action</sp-button>

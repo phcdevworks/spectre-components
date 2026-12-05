@@ -57,15 +57,18 @@ export interface SpectreTextProps {
   ariaLabelledBy?: string | null
   ariaDescribedBy?: string | null
   balance?: boolean | undefined
+  breakAnywhere?: boolean | undefined
   decoration?: SpectreTextDecoration | undefined
   displayLevel?: SpectreDisplayLevel | undefined
   family?: SpectreTextFamily | undefined
   fontSize?: SpectreTextFontSize | undefined
+  gradient?: boolean | undefined
   headingLevel?: SpectreHeadingLevel | undefined
   id?: string | null | undefined
   leading?: SpectreTextLeading | undefined
   level?: SpectreTextLevel | undefined
   preset?: SpectreTextPreset | undefined
+  pretty?: boolean | undefined
   size?: SpectreTextSize | undefined
   tabularNums?: boolean | undefined
   title?: string | null | undefined
@@ -82,14 +85,21 @@ export class SpectreTextElement
 {
   static properties = {
     balance: { type: Boolean, reflect: true },
+    breakAnywhere: {
+      attribute: 'break-anywhere',
+      type: Boolean,
+      reflect: true
+    },
     decoration: { type: String, reflect: true },
     displayLevel: { attribute: 'display-level', type: Number, reflect: true },
     family: { type: String, reflect: true },
     fontSize: { attribute: 'font-size', type: Number, reflect: true },
+    gradient: { type: Boolean, reflect: true },
     headingLevel: { attribute: 'heading-level', type: String, reflect: true },
     leading: { type: String, reflect: true },
     level: { type: String, reflect: true },
     preset: { type: String, reflect: true },
+    pretty: { type: Boolean, reflect: true },
     size: { type: String, reflect: true },
     tabularNums: { attribute: 'tabular-nums', type: Boolean, reflect: true },
     tracking: { type: String, reflect: true },
@@ -104,14 +114,17 @@ export class SpectreTextElement
   }
 
   balance: boolean | undefined = false
+  breakAnywhere: boolean | undefined = false
   decoration: SpectreTextDecoration | undefined = undefined
   displayLevel: SpectreDisplayLevel | undefined = undefined
   family: SpectreTextFamily | undefined
   fontSize: SpectreTextFontSize | undefined = undefined
+  gradient: boolean | undefined = false
   headingLevel: SpectreHeadingLevel | undefined = undefined
   leading: SpectreTextLeading | undefined = undefined
   level: SpectreTextLevel | undefined = 'p'
   preset: SpectreTextPreset | undefined = undefined
+  pretty: boolean | undefined = false
   size: SpectreTextSize | undefined = 'md'
   tabularNums: boolean | undefined = false
   tracking: SpectreTextTracking | undefined = undefined
@@ -228,6 +241,12 @@ export class SpectreTextElement
     if (changedProperties.has('tabularNums') && this.tabularNums == null) {
       this.tabularNums = false
     }
+
+    for (const flag of ['breakAnywhere', 'gradient', 'pretty'] as const) {
+      if (changedProperties.has(flag) && this[flag] == null) {
+        this[flag] = false
+      }
+    }
   }
 
   // An inline-level host would otherwise be a box (blockified in flex and
@@ -278,7 +297,7 @@ export class SpectreTextElement
 
   // A typography preset replaces the text recipe: each sets its own size,
   // weight, and color.
-  private get textClasses(): string {
+  protected get textClasses(): string {
     const level = this.level ?? 'p'
     switch (this.preset) {
       case 'heading':
@@ -292,10 +311,13 @@ export class SpectreTextElement
     }
     return getTextClasses({
       ...(this.balance && { balance: true }),
+      ...(this.breakAnywhere && { breakAnywhere: true }),
       ...(this.decoration != null && { decoration: this.decoration }),
       ...(this.family !== undefined && { family: this.family }),
       ...(this.fontSize != null && { fontSize: this.fontSize }),
+      ...(this.gradient && { gradient: true }),
       ...(this.leading != null && { leading: this.leading }),
+      ...(this.pretty && { pretty: true }),
       size: this.size ?? 'md',
       ...(this.tabularNums && { tabularNums: true }),
       ...(this.tracking != null && { tracking: this.tracking }),

@@ -947,6 +947,7 @@ export const spectreTextVariants = [
   'brand',
   'accent',
   'action',
+  'actionRail',
   'onInverse',
   'onInverseMuted',
   'onInverseBrand',
@@ -965,7 +966,13 @@ export function isTextVariant(value: unknown): value is SpectreTextVariant {
   return (spectreTextVariants as readonly string[]).includes(value as string)
 }
 
-export const spectreTextFamilies = ['sans', 'serif', 'mono'] as const
+export const spectreTextFamilies = [
+  'sans',
+  'serif',
+  'mono',
+  'heading',
+  'body'
+] as const
 
 export type SpectreTextFamily = (typeof spectreTextFamilies)[number]
 
@@ -1350,4 +1357,79 @@ export type SpectreIconSize = (typeof spectreIconSizes)[number]
 
 export function isIconSize(value: unknown): value is SpectreIconSize {
   return (spectreIconSizes as readonly string[]).includes(value as string)
+}
+
+export const spectrePatternNames = [
+  'dots',
+  'grid',
+  'cross',
+  'plus',
+  'diagonal',
+  'horizontal',
+  'vertical',
+  'checker',
+  'zigzag',
+  'waves',
+  'topographic',
+  'circuit',
+  'hexagons',
+  'triangles',
+  'isometric',
+  'noise'
+] as const
+
+export type SpectrePatternName = (typeof spectrePatternNames)[number]
+
+export function isPatternName(value: unknown): value is SpectrePatternName {
+  return (spectrePatternNames as readonly string[]).includes(value as string)
+}
+
+export const spectrePatternDensities = ['sm', 'md', 'lg', 'xl'] as const
+
+export type SpectrePatternDensity = (typeof spectrePatternDensities)[number]
+
+export function isPatternDensity(
+  value: unknown
+): value is SpectrePatternDensity {
+  return (spectrePatternDensities as readonly string[]).includes(
+    value as string
+  )
+}
+
+export const spectrePatternWeights = ['sm', 'md', 'lg'] as const
+
+export type SpectrePatternWeight = (typeof spectrePatternWeights)[number]
+
+export function isPatternWeight(value: unknown): value is SpectrePatternWeight {
+  return (spectrePatternWeights as readonly string[]).includes(value as string)
+}
+
+export const spectrePatternOpacities = ['subtle', 'muted', 'strong'] as const
+
+export type SpectrePatternOpacity = (typeof spectrePatternOpacities)[number]
+
+export function isPatternOpacity(
+  value: unknown
+): value is SpectrePatternOpacity {
+  return (spectrePatternOpacities as readonly string[]).includes(
+    value as string
+  )
+}
+
+export const spectreFades = [
+  'radial',
+  'top',
+  'right',
+  'bottom',
+  'left',
+  'topLeft',
+  'topRight',
+  'bottomLeft',
+  'bottomRight'
+] as const
+
+export type SpectreFade = (typeof spectreFades)[number]
+
+export function isFade(value: unknown): value is SpectreFade {
+  return (spectreFades as readonly string[]).includes(value as string)
 }

@@ -41,12 +41,13 @@ file does not restate delivered work.
 | 23    | `spectre-ui` 5.7.0 recipe parity, matching `spectre-ui-astro` 4.13.0 — `sp-link`, `sp-divider`, `sp-surface`; `sp-text` `font-size`, `tracking`, `decoration`, `underline-offset`, `tabular-nums`, `balance`, and `7xl`–`9xl`; per-breakpoint and `auto` `sp-grid` `columns`; utility recipes re-exported from the root                                                                                                                                                                                                                                                                                        | 1.24.0       |
 | 24    | `spectre-ui` 5.8.0 parity — `sp-icon` renders any registered `spectre-ui/icons` set by name, `sp-icon-box` `icon-size`, and filled `sp-rating` star glyphs (requested by `spectre-base`); `action` colour options on `sp-button`, `sp-stat`, `sp-quote`, and `sp-footer`; sidebar group chevron and content recipes; `sp-sidebar-toggle` forced states; `sp-prose` `size`                                                                                                                                                                                                                                      | 1.25.0       |
 | 25    | `spectre-ui` 5.10.0 / `spectre-tokens` 4.16.0 parity — `action` colour options on `sp-button` (`actionOutline`, `actionGhost`), `sp-card` and `sp-footer` accent rails, `sp-footer`/`sp-nav` `link-tone`, `sp-switch` `tone`, `sp-text`, and `sp-link`                                                                                                                                                                                                                                                                                                                                                         | 1.26.0       |
+| 26    | `spectre-ui` 5.11.0 / `spectre-tokens` 4.17.0 parity, matching `spectre-ui-astro` 4.16.0 — `sp-pattern` (decorative pattern layer with fade, shimmer, and colour), `sp-shimmer-text`, `sp-theme-switch` with `getSpectreThemeScript`, `sp-text` `pretty`/`break-anywhere`/`gradient`/`heading`/`body`/`actionRail`, `sp-prose` `link-tone`, and the pattern/fade/shimmer/print utility recipes re-exported from the root                                                                                                                                                                                       | 1.27.0       |
 
 ---
 
 ## What's Next
 
-Nothing queued. Every `spectre-ui` 5.10.0 component recipe and option has a
+Nothing queued. Every `spectre-ui` 5.11.0 component recipe and option has a
 component consumer. New components are built proactively whenever a `spectre-ui`
 release publishes a recipe with no component. See [TODO.md](TODO.md). The
 utility-only recipes (`getSpacingClasses`, `getLayoutClasses`,

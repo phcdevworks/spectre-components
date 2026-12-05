@@ -2,7 +2,12 @@ import { html } from 'lit'
 import { ifDefined } from 'lit/directives/if-defined.js'
 
 import { SpectreBaseElement } from '../../utils/base'
-import { isProseSize, type SpectreProseSize } from '../../utils/form'
+import {
+  isLinkToneOption,
+  isProseSize,
+  type SpectreLinkToneOption,
+  type SpectreProseSize
+} from '../../utils/form'
 import { ProjectionController } from '../../utils/projection'
 
 import { getProseClasses } from '@phcdevworks/spectre-ui'
@@ -11,6 +16,7 @@ export interface SpectreProseProps {
   accentMarkers?: boolean | undefined
   ariaLabel?: string | null
   id?: string | null | undefined
+  linkTone?: SpectreLinkToneOption | undefined
   size?: SpectreProseSize | undefined
   title?: string | null | undefined
 }
@@ -26,10 +32,12 @@ export class SpectreProseElement
       type: Boolean,
       reflect: true
     },
+    linkTone: { attribute: 'link-tone', type: String, reflect: true },
     size: { type: String, reflect: true }
   }
 
   accentMarkers: boolean | undefined = false
+  linkTone: SpectreLinkToneOption | undefined
   size: SpectreProseSize | undefined
 
   private readonly projection = new ProjectionController(this, [
@@ -67,6 +75,13 @@ export class SpectreProseElement
     ) {
       this.size = undefined
     }
+    if (
+      changedProperties.has('linkTone') &&
+      this.linkTone != null &&
+      !isLinkToneOption(this.linkTone)
+    ) {
+      this.linkTone = undefined
+    }
   }
 
   override render() {
@@ -74,6 +89,7 @@ export class SpectreProseElement
       aria-label="${ifDefined(this.forwardedAriaLabel)}"
       class="${getProseClasses({
         accentMarkers: this.accentMarkers ?? false,
+        ...(this.linkTone ? { linkTone: this.linkTone } : {}),
         ...(this.size ? { size: this.size } : {})
       })}"
       data-sp-prose-native
