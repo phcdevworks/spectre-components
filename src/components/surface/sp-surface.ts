@@ -5,9 +5,11 @@ import { literal, html as staticHtml } from 'lit/static-html.js'
 import { SpectreProjectableElement } from '../../utils/projectable'
 import {
   isSurface,
+  isSurfaceGradient,
   isSurfaceTag,
   sanitizeUtilityClasses,
   type SpectreSurface,
+  type SpectreSurfaceGradient,
   type SpectreSurfaceTag
 } from '../../utils/form'
 
@@ -29,6 +31,7 @@ export interface SpectreSurfaceProps {
   ariaLabelledBy?: string | null
   ariaDescribedBy?: string | null
   as?: SpectreSurfaceTag | undefined
+  gradient?: SpectreSurfaceGradient | undefined
   hover?: boolean | undefined
   id?: string | null | undefined
   innerClass?: string | undefined
@@ -44,6 +47,7 @@ export class SpectreSurfaceElement
   static properties = {
     active: { type: Boolean, reflect: true },
     as: { type: String, reflect: true },
+    gradient: { type: String, reflect: true },
     hover: { type: Boolean, reflect: true },
     innerClass: { attribute: 'inner-class', type: String },
     selected: { type: Boolean, reflect: true },
@@ -52,6 +56,7 @@ export class SpectreSurfaceElement
 
   active: boolean | undefined = false
   as: SpectreSurfaceTag | undefined = 'div'
+  gradient: SpectreSurfaceGradient | undefined = undefined
   hover: boolean | undefined = false
   innerClass: string | undefined = undefined
   selected: boolean | undefined = false
@@ -103,6 +108,13 @@ export class SpectreSurfaceElement
     ) {
       this.surface = undefined
     }
+    if (
+      changedProperties.has('gradient') &&
+      this.gradient != null &&
+      !isSurfaceGradient(this.gradient)
+    ) {
+      this.gradient = undefined
+    }
     if (changedProperties.has('hover') && this.hover == null) {
       this.hover = false
     }
@@ -130,6 +142,7 @@ export class SpectreSurfaceElement
   private get surfaceClasses(): string {
     const recipeClasses = getSurfaceClasses({
       ...(this.surface != null && { surface: this.surface }),
+      ...(this.gradient != null && { gradient: this.gradient }),
       ...(this.hover && { hover: true }),
       ...(this.selected && { selected: true }),
       ...(this.active && { active: true })

@@ -6,8 +6,10 @@ import { isSpectreKind } from '../../utils/dom'
 import {
   isAccentColor,
   isAccentEdge,
+  isListGroupInset,
   type SpectreAccentColor,
-  type SpectreAccentEdge
+  type SpectreAccentEdge,
+  type SpectreListGroupInset
 } from '../../utils/form'
 import { applyPartClasses } from '../../utils/parts'
 import { ProjectionController } from '../../utils/projection'
@@ -20,7 +22,8 @@ import {
   getListGroupItemHeadingClasses,
   getListGroupItemTextClasses,
   type ListGroupAccentColor,
-  type ListGroupAccentEdge
+  type ListGroupAccentEdge,
+  type ListGroupInset
 } from '@phcdevworks/spectre-ui'
 
 export interface SpectreListGroupProps {
@@ -31,6 +34,7 @@ export interface SpectreListGroupProps {
   flush?: boolean | undefined
   horizontal?: boolean | undefined
   id?: string | null | undefined
+  inset?: SpectreListGroupInset | undefined
   title?: string | null | undefined
 }
 
@@ -46,13 +50,15 @@ export class SpectreListGroupElement
     accent: { type: String, reflect: true },
     accentColor: { attribute: 'accent-color', type: String, reflect: true },
     flush: { type: Boolean, reflect: true },
-    horizontal: { type: Boolean, reflect: true }
+    horizontal: { type: Boolean, reflect: true },
+    inset: { type: String, reflect: true }
   }
 
   accent: SpectreAccentEdge | undefined = undefined
   accentColor: SpectreAccentColor | undefined = undefined
   flush: boolean | undefined = false
   horizontal: boolean | undefined = false
+  inset: SpectreListGroupInset | undefined = undefined
 
   private readonly projection = new ProjectionController(this, [
     'data-sp-list-group-native'
@@ -108,6 +114,13 @@ export class SpectreListGroupElement
     if (changedProperties.has('horizontal') && this.horizontal == null) {
       this.horizontal = false
     }
+    if (
+      changedProperties.has('inset') &&
+      this.inset != null &&
+      !isListGroupInset(this.inset)
+    ) {
+      this.inset = undefined
+    }
   }
 
   protected override updated(
@@ -144,7 +157,10 @@ export class SpectreListGroupElement
         accentColor: this.accentColor as ListGroupAccentColor
       }),
       flush: this.flush ?? false,
-      horizontal: this.horizontal ?? false
+      horizontal: this.horizontal ?? false,
+      ...(this.inset !== undefined && {
+        inset: this.inset as ListGroupInset
+      })
     })
   }
 

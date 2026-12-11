@@ -8,6 +8,7 @@ import {
   isStackDirection,
   isStackGap,
   sanitizeUtilityClasses,
+  spectreStackGaps,
   type SpectreStackAlign,
   type SpectreStackBasis,
   type SpectreStackDirection,
@@ -114,6 +115,11 @@ export class SpectreStackElement
       changedProperties.has('gap') &&
       (this.gap == null || !isStackGap(this.gap))
     ) {
+      if (this.gap != null) {
+        console.warn(
+          `sp-stack: unsupported gap "${String(this.gap)}"; using "md". Supported: ${spectreStackGaps.join(', ')}.`
+        )
+      }
       this.gap = 'md'
     }
   }

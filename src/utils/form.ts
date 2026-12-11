@@ -462,6 +462,38 @@ export function isContainerMaxWidth(
   )
 }
 
+export const spectreContainerAligns = ['center', 'start'] as const
+
+export type SpectreContainerAlign = (typeof spectreContainerAligns)[number]
+
+export function isContainerAlign(
+  value: unknown
+): value is SpectreContainerAlign {
+  return (spectreContainerAligns as readonly string[]).includes(value as string)
+}
+
+export const spectreListGroupInsets = ['default', 'none'] as const
+
+export type SpectreListGroupInset = (typeof spectreListGroupInsets)[number]
+
+export function isListGroupInset(
+  value: unknown
+): value is SpectreListGroupInset {
+  return (spectreListGroupInsets as readonly string[]).includes(value as string)
+}
+
+export const spectreSurfaceGradients = ['action'] as const
+
+export type SpectreSurfaceGradient = (typeof spectreSurfaceGradients)[number]
+
+export function isSurfaceGradient(
+  value: unknown
+): value is SpectreSurfaceGradient {
+  return (spectreSurfaceGradients as readonly string[]).includes(
+    value as string
+  )
+}
+
 export const spectreGridColumns = [1, 2, 3, 4, 6, 12, 'auto'] as const
 
 export type SpectreGridColumns = (typeof spectreGridColumns)[number]
@@ -841,6 +873,8 @@ export function isStackAlign(value: unknown): value is SpectreStackAlign {
 }
 
 export const spectreStackGaps = [
+  'xxs',
+  'xs',
   'sm',
   'md',
   'lg',
@@ -957,7 +991,8 @@ export const spectreTextVariants = [
   'onSurfaceSubtle',
   'onSurfaceMeta',
   'onSurfaceBrand',
-  'onSurfaceAccent'
+  'onSurfaceAccent',
+  'onGradientAction'
 ] as const
 
 export type SpectreTextVariant = (typeof spectreTextVariants)[number]

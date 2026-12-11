@@ -1,6 +1,6 @@
 # Spectre Components Execution Todo
 
-Phases 1 through 26 are complete — see [ROADMAP.md](ROADMAP.md) for the full
+Phases 1 through 27 are complete — see [ROADMAP.md](ROADMAP.md) for the full
 delivery history and [CHANGELOG.md](CHANGELOG.md) for release-by-release detail.
 
 New component work here is proactive, per the companywide "Proactive Innovation"

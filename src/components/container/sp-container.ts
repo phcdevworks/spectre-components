@@ -3,20 +3,24 @@ import { ifDefined } from 'lit/directives/if-defined.js'
 
 import { SpectreProjectableElement } from '../../utils/projectable'
 import {
+  isContainerAlign,
   isContainerMaxWidth,
   isSpacingStep,
   sanitizeUtilityClasses,
+  type SpectreContainerAlign,
   type SpectreContainerMaxWidth,
   type SpectreSpacingStep
 } from '../../utils/form'
 
 import {
   getContainerClasses,
+  type ContainerAlign,
   type ContainerMaxWidth,
   type ContainerPadding
 } from '@phcdevworks/spectre-ui'
 
 export interface SpectreContainerProps {
+  align?: SpectreContainerAlign | undefined
   ariaLabel?: string | null
   ariaLabelledBy?: string | null
   ariaDescribedBy?: string | null
@@ -32,11 +36,15 @@ export class SpectreContainerElement
   implements SpectreContainerProps
 {
   static properties = {
+    // Not reflected: an `align` host attribute is a legacy presentational
+    // hint, and the pre-upgrade layout rules do not read it.
+    align: { type: String },
     innerClass: { attribute: 'inner-class', type: String },
     maxWidth: { attribute: 'max-width', type: String, reflect: true },
     padding: { type: String, reflect: true }
   }
 
+  align: SpectreContainerAlign | undefined = undefined
   innerClass: string | undefined = undefined
   maxWidth: SpectreContainerMaxWidth | undefined = undefined
   padding: SpectreSpacingStep | undefined = undefined
@@ -78,6 +86,13 @@ export class SpectreContainerElement
     changedProperties: Map<PropertyKey, unknown>
   ): void {
     if (
+      changedProperties.has('align') &&
+      this.align != null &&
+      !isContainerAlign(this.align)
+    ) {
+      this.align = undefined
+    }
+    if (
       changedProperties.has('maxWidth') &&
       this.maxWidth != null &&
       !isContainerMaxWidth(this.maxWidth)
@@ -95,6 +110,7 @@ export class SpectreContainerElement
 
   private get containerClasses(): string {
     const recipeClasses = getContainerClasses({
+      ...(this.align != null && { align: this.align as ContainerAlign }),
       ...(this.maxWidth != null && {
         maxWidth: this.maxWidth as ContainerMaxWidth
       }),

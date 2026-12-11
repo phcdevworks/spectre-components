@@ -6,6 +6,44 @@ reflects package releases published to npm.
 
 ## [Unreleased]
 
+## [1.28.0] - 2026-12-11
+
+**Release Title:** Layout and Surface Parity
+
+Contract change type: additive
+
+### Added
+
+- Full `@phcdevworks/spectre-ui` 5.12.0 / `spectre-tokens` 4.19.0 parity:
+  - `sp-stack` `gap="xxs"` and `gap="xs"`, on the 2px and 4px stack steps for a
+    title and its subtitle. Requested by a downstream integration.
+  - `sp-list-group` `inset="none"` drops the items' inline padding, so a list in
+    a padded card lines up with the card's heading. It works with and without
+    `flush`. Unknown values are dropped. Requested by a downstream integration.
+  - `sp-container` `align="start"` keeps the max width but sits at the start
+    edge. Not reflected to the host. Unknown values are dropped.
+  - `sp-surface` `gradient="action"` paints the action surface gradient over the
+    `surface` fallback, and `sp-text` accepts `variant="onGradientAction"` as
+    its text pairing.
+  - `getCodeTokenClasses` re-exported from the root with `CodeTokenRole` and
+    `CodeTokenRecipeOptions`.
+  - `spectreContainerAligns`, `spectreListGroupInsets`, and
+    `spectreSurfaceGradients` allowlists with their types.
+
+### Changed
+
+- `sp-stack` logs a `console.warn` naming the value and the supported gaps when
+  `gap` is set to an unsupported value. It still falls back to `md`. Before, the
+  fallback was silent.
+- Tests now fail if a host attribute that the `spectre-ui` 5.12.0 pre-upgrade
+  layout rules read is renamed or stops reflecting: `sp-nav`, `sp-stack`,
+  `sp-grid`, `sp-section`, `sp-container`, `sp-text`, `sp-button`,
+  `sp-logo-cloud`, and the `sp-dropdown` trigger slot. Requested by
+  `spectre-ui`.
+- README notes that `inner-class="sp-shadow-none"` removes the focus ring of a
+  `cta` button as well as its shadow, so it is not a working flat CTA. The flat
+  CTA request is routed to `spectre-ui`.
+
 ## [1.27.0] - 2026-12-05
 
 **Release Title:** Patterns and Theme Controls
@@ -112,7 +150,7 @@ Contract change type: additive
   set; `set="fa-solid"` covers filled icons. Attributes: `name`, `set`, `size`
   (`xs`–`3xl`, through `getIconSizeClasses`; omitted follows the font size), and
   `label` (omitted renders the icon decorative). The registry is shared across
-  entry points. Own `./icon` entry point. Requested by `spectre-base`.
+  entry points. Own `./icon` entry point. Requested by a downstream integration.
 - `spectre-ui` 5.8.0 `action` colour options, so a child theme recolours them
   with `data-spectre-action` on `<html>`: `sp-button` `variant="action"`,
   `sp-stat` `unit-tone` (`accent` | `action`), `sp-quote`
@@ -137,7 +175,8 @@ Contract change type: additive
 - `sp-rating` stars rendered empty, so only the label showed. Each star now
   draws Lucide's star glyph, filled with `currentColor` at 1em of the rating
   size, so `.sp-rating-star` and `.sp-rating-star--filled` colour it from
-  `--sp-component-rating-star-empty` and `-filled`. Requested by `spectre-base`.
+  `--sp-component-rating-star-empty` and `-filled`. Requested by a downstream
+  integration.
 
 ### Changed
 
@@ -206,7 +245,7 @@ Contract change type: additive
 
 ### Added
 
-- `@phcdevworks/spectre-ui` 5.5.0 parity, requested by `spectre-base`
+- `@phcdevworks/spectre-ui` 5.5.0 parity, requested by a downstream integration
   (2026-10-11) so a child theme no longer restyles component internals:
   - `sp-text` `leading` (`none` | `tight` | `snug` | `normal` | `relaxed` |
     `loose`), passed through to `getTextClasses({ leading })`, and the `accent`,
@@ -1268,7 +1307,9 @@ Contract change type: N/A
 - Tightened property validation and control consistency for early public APIs.
 
 [unreleased]:
-  https://github.com/phcdevworks/spectre-components/compare/v1.27.0...HEAD
+  https://github.com/phcdevworks/spectre-components/compare/v1.28.0...HEAD
+[1.28.0]:
+  https://github.com/phcdevworks/spectre-components/compare/v1.27.0...v1.28.0
 [1.27.0]:
   https://github.com/phcdevworks/spectre-components/compare/v1.26.0...v1.27.0
 [1.26.0]:

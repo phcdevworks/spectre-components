@@ -16,7 +16,7 @@ consume Spectre without a framework-specific adapter.
 | Project team           | `project-design`                    |
 | Repository role        | Spectre L3a Lit web component layer |
 | Package/artifact       | `@phcdevworks/spectre-components`   |
-| Current version/status | 1.27.0                              |
+| Current version/status | 1.28.0                              |
 
 ## Standard Workflow
 
@@ -362,6 +362,11 @@ when the button needs to navigate rather than submit/act.
 
 **Events** — native button/link events bubble normally (`click`, `focus`,
 `blur`).
+
+`inner-class="sp-shadow-none"` reaches the native element, but on a `cta` button
+it also removes the keyboard focus ring, because the utility layer outranks the
+button's `:focus-visible` shadow. Do not use it for a flat CTA until
+`spectre-ui` ships a flat CTA option.
 
 **Content projection** — place children inside `<sp-button>` to use them as
 button content instead of the `label` property:
@@ -947,12 +952,13 @@ Renders a `<div>` layout container backed by the Spectre container recipe.
 
 **Attributes**
 
-| Attribute                 | Type                                        | Default | Description                                           |
-| ------------------------- | ------------------------------------------- | ------- | ----------------------------------------------------- |
-| `max-width`               | `prose`                                     | —       | Constrains content to a max width                     |
-| `padding`                 | `sm \| md \| lg \| xl \| 2xl \| 3xl \| 4xl` | `md`    | Inline padding step                                   |
-| `inner-class`             | string                                      | —       | Spectre utility classes applied to the native `<div>` |
-| `id` / `title` / `aria-*` | string                                      | —       | Forwarded to the native `<div>`                       |
+| Attribute                 | Type                                        | Default  | Description                                                            |
+| ------------------------- | ------------------------------------------- | -------- | ---------------------------------------------------------------------- |
+| `max-width`               | `prose`                                     | —        | Constrains content to a max width                                      |
+| `align`                   | `center \| start`                           | `center` | `start` keeps the max width but sits at the start edge (not reflected) |
+| `padding`                 | `sm \| md \| lg \| xl \| 2xl \| 3xl \| 4xl` | `md`     | Inline padding step                                                    |
+| `inner-class`             | string                                      | —        | Spectre utility classes applied to the native `<div>`                  |
+| `id` / `title` / `aria-*` | string                                      | —        | Forwarded to the native `<div>`                                        |
 
 **Content projection** — children become the container content.
 
@@ -1057,14 +1063,14 @@ Renders a `<div>` flex stack backed by the Spectre stack recipe.
 
 **Attributes**
 
-| Attribute                 | Type                                        | Default    | Description                                           |
-| ------------------------- | ------------------------------------------- | ---------- | ----------------------------------------------------- |
-| `direction`               | `vertical \| horizontal`                    | `vertical` | Stack axis                                            |
-| `basis`                   | `sidebar`                                   | —          | Reserves sidebar-sized basis on items                 |
-| `align`                   | `center \| stretch`                         | `center`   | Cross-axis alignment (not reflected to the host)      |
-| `gap`                     | `sm \| md \| lg \| xl \| 2xl \| 3xl \| 4xl` | `md`       | Gap between stack items                               |
-| `inner-class`             | string                                      | —          | Spectre utility classes applied to the native `<div>` |
-| `id` / `title` / `aria-*` | string                                      | —          | Forwarded to the native `<div>`                       |
+| Attribute                 | Type                                                     | Default    | Description                                                                |
+| ------------------------- | -------------------------------------------------------- | ---------- | -------------------------------------------------------------------------- |
+| `direction`               | `vertical \| horizontal`                                 | `vertical` | Stack axis                                                                 |
+| `basis`                   | `sidebar`                                                | —          | Reserves sidebar-sized basis on items                                      |
+| `align`                   | `center \| stretch`                                      | `center`   | Cross-axis alignment (not reflected to the host)                           |
+| `gap`                     | `xxs \| xs \| sm \| md \| lg \| xl \| 2xl \| 3xl \| 4xl` | `md`       | Gap between stack items; an unsupported value warns and falls back to `md` |
+| `inner-class`             | string                                                   | —          | Spectre utility classes applied to the native `<div>`                      |
+| `id` / `title` / `aria-*` | string                                                   | —          | Forwarded to the native `<div>`                                            |
 
 `align` is not reflected to a host attribute, because `align="center"` on any
 element is the legacy HTML presentational hint for `text-align: center`. The
@@ -1477,25 +1483,25 @@ switches with `level` while the recipe call and styling stay the same.
 
 **Attributes**
 
-| Attribute                 | Type                                                                                                                                                | Default   | Description                                                                             |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------------------------- |
-| `level`                   | `h1 \| h2 \| h3 \| h4 \| h5 \| h6 \| p \| span`                                                                                                     | `p`       | Rendered element tag                                                                    |
-| `size`                    | `xs \| sm \| md \| lg \| xl \| 2xl` … `9xl`                                                                                                         | `md`      | Text size scale                                                                         |
-| `variant`                 | `default \| muted \| subtle \| meta \| brand \| accent \| action \| actionRail \| onInverse \| onInverseMuted \| onInverseBrand \| onInverseAccent` | `default` | Text color role; the `onSurface*` roles (including `onSurfaceAccent`) are also accepted |
-| `family`                  | `sans \| serif \| mono \| heading \| body`                                                                                                          | —         | Optional font family override                                                           |
-| `transform`               | `none \| uppercase \| lowercase \| capitalize`                                                                                                      | —         | Optional text transform                                                                 |
-| `weight`                  | `400 \| 500 \| 600 \| 700 \| 800 \| 900`                                                                                                            | —         | Token weight; overrides the size preset's weight                                        |
-| `leading`                 | `none \| tight \| snug \| normal \| relaxed \| loose`                                                                                               | —         | Line height from the `--sp-leading-*` scale; overrides the size preset's                |
-| `font-size`               | `12 \| 14 \| 16 \| 18 \| 20 \| 24 \| 30 \| 36 \| 48 \| 60 \| 72 \| 96 \| 128`                                                                       | —         | Exact `--sp-font-size-*` step; overrides only the size preset's font size               |
-| `tracking`                | `tightest \| tighter \| tight \| normal \| wide \| wider \| widest`                                                                                 | —         | Letter spacing from the `--sp-tracking-*` scale                                         |
-| `decoration`              | `thin \| base \| thick`                                                                                                                             | —         | Underline thickness                                                                     |
-| `underline-offset`        | `sm \| md \| lg`                                                                                                                                    | —         | Gap between the text and its underline                                                  |
-| `tabular-nums`            | boolean                                                                                                                                             | `false`   | Tabular numerals for figures that update in place                                       |
-| `balance`                 | boolean                                                                                                                                             | `false`   | Balanced line wrapping so a short headline does not end on an orphan                    |
-| `pretty`                  | boolean                                                                                                                                             | `false`   | `text-wrap: pretty`, so running text does not end on a lone word                        |
-| `break-anywhere`          | boolean                                                                                                                                             | `false`   | `overflow-wrap: anywhere`, for long unbroken strings                                    |
-| `gradient`                | boolean                                                                                                                                             | `false`   | Paints the text with the action gradient                                                |
-| `id` / `title` / `aria-*` | string                                                                                                                                              | —         | Forwarded to the rendered native element                                                |
+| Attribute                 | Type                                                                                                                                                | Default   | Description                                                                                                    |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------- |
+| `level`                   | `h1 \| h2 \| h3 \| h4 \| h5 \| h6 \| p \| span`                                                                                                     | `p`       | Rendered element tag                                                                                           |
+| `size`                    | `xs \| sm \| md \| lg \| xl \| 2xl` … `9xl`                                                                                                         | `md`      | Text size scale                                                                                                |
+| `variant`                 | `default \| muted \| subtle \| meta \| brand \| accent \| action \| actionRail \| onInverse \| onInverseMuted \| onInverseBrand \| onInverseAccent` | `default` | Text color role; the `onSurface*` roles (including `onSurfaceAccent`) and `onGradientAction` are also accepted |
+| `family`                  | `sans \| serif \| mono \| heading \| body`                                                                                                          | —         | Optional font family override                                                                                  |
+| `transform`               | `none \| uppercase \| lowercase \| capitalize`                                                                                                      | —         | Optional text transform                                                                                        |
+| `weight`                  | `400 \| 500 \| 600 \| 700 \| 800 \| 900`                                                                                                            | —         | Token weight; overrides the size preset's weight                                                               |
+| `leading`                 | `none \| tight \| snug \| normal \| relaxed \| loose`                                                                                               | —         | Line height from the `--sp-leading-*` scale; overrides the size preset's                                       |
+| `font-size`               | `12 \| 14 \| 16 \| 18 \| 20 \| 24 \| 30 \| 36 \| 48 \| 60 \| 72 \| 96 \| 128`                                                                       | —         | Exact `--sp-font-size-*` step; overrides only the size preset's font size                                      |
+| `tracking`                | `tightest \| tighter \| tight \| normal \| wide \| wider \| widest`                                                                                 | —         | Letter spacing from the `--sp-tracking-*` scale                                                                |
+| `decoration`              | `thin \| base \| thick`                                                                                                                             | —         | Underline thickness                                                                                            |
+| `underline-offset`        | `sm \| md \| lg`                                                                                                                                    | —         | Gap between the text and its underline                                                                         |
+| `tabular-nums`            | boolean                                                                                                                                             | `false`   | Tabular numerals for figures that update in place                                                              |
+| `balance`                 | boolean                                                                                                                                             | `false`   | Balanced line wrapping so a short headline does not end on an orphan                                           |
+| `pretty`                  | boolean                                                                                                                                             | `false`   | `text-wrap: pretty`, so running text does not end on a lone word                                               |
+| `break-anywhere`          | boolean                                                                                                                                             | `false`   | `overflow-wrap: anywhere`, for long unbroken strings                                                           |
+| `gradient`                | boolean                                                                                                                                             | `false`   | Paints the text with the action gradient                                                                       |
+| `id` / `title` / `aria-*` | string                                                                                                                                              | —         | Forwarded to the rendered native element                                                                       |
 
 `weight`, `leading`, and the other typography overrides (`font-size`,
 `tracking`, `decoration`, `underline-offset`, `tabular-nums`, `balance`,
@@ -1654,13 +1660,14 @@ otherwise.
 
 **`sp-list-group` attributes**
 
-| Attribute                 | Type                                                              | Default | Description                                   |
-| ------------------------- | ----------------------------------------------------------------- | ------- | --------------------------------------------- |
-| `flush`                   | boolean                                                           | `false` | Drops the outer border and radius             |
-| `horizontal`              | boolean                                                           | `false` | Lays rows out in a row                        |
-| `accent`                  | `top \| right \| bottom \| left`                                  | —       | Optional decorative edge-rail                 |
-| `accent-color`            | `neutral \| brand \| info \| success \| warning \| danger \| cta` | `brand` | Accent rail color; only applied with `accent` |
-| `id` / `title` / `aria-*` | string                                                            | —       | Forwarded to the list container               |
+| Attribute                 | Type                                                              | Default   | Description                                                                         |
+| ------------------------- | ----------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------- |
+| `flush`                   | boolean                                                           | `false`   | Drops the outer border and radius                                                   |
+| `horizontal`              | boolean                                                           | `false`   | Lays rows out in a row                                                              |
+| `inset`                   | `default \| none`                                                 | `default` | `none` drops the items' inline padding so rows line up with a padded card's heading |
+| `accent`                  | `top \| right \| bottom \| left`                                  | —         | Optional decorative edge-rail                                                       |
+| `accent-color`            | `neutral \| brand \| info \| success \| warning \| danger \| cta` | `brand`   | Accent rail color; only applied with `accent`                                       |
+| `id` / `title` / `aria-*` | string                                                            | —         | Forwarded to the list container                                                     |
 
 **`sp-list-group-item` attributes**
 
@@ -2262,13 +2269,14 @@ A horizontal rule backed by `getDividerClasses`.
 
 A container painted with a `--sp-surface-*` role, backed by `getSurfaceClasses`.
 
-| Attribute                       | Type                                                                                                           | Default | Description                                                         |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------- |
-| `surface`                       | `page \| card \| subtle \| overlay \| input \| inverse \| hero` (and `hover`, `selected`, `active`, `divider`) | —       | Surface role; no background when unset                              |
-| `hover` / `selected` / `active` | boolean                                                                                                        | `false` | Paints the hover, selected, or active surface state                 |
-| `as`                            | `div \| section \| article \| aside \| header \| footer \| li`                                                 | `div`   | Rendered element tag                                                |
-| `inner-class`                   | string                                                                                                         | —       | Spectre utility classes (for example padding) on the native element |
-| `id` / `title` / `aria-*`       | string                                                                                                         | —       | Forwarded to the native element                                     |
+| Attribute                       | Type                                                                                                           | Default | Description                                                                                                    |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------- |
+| `surface`                       | `page \| card \| subtle \| overlay \| input \| inverse \| hero` (and `hover`, `selected`, `active`, `divider`) | —       | Surface role; no background when unset                                                                         |
+| `gradient`                      | `action`                                                                                                       | —       | Paints the action surface gradient over the `surface` fallback; pair with `sp-text variant="onGradientAction"` |
+| `hover` / `selected` / `active` | boolean                                                                                                        | `false` | Paints the hover, selected, or active surface state                                                            |
+| `as`                            | `div \| section \| article \| aside \| header \| footer \| li`                                                 | `div`   | Rendered element tag                                                                                           |
+| `inner-class`                   | string                                                                                                         | —       | Spectre utility classes (for example padding) on the native element                                            |
+| `id` / `title` / `aria-*`       | string                                                                                                         | —       | Forwarded to the native element                                                                                |
 
 With `as="li"` the host renders as `display: contents`, so the `<li>` is laid
 out directly by its list. An inline `style="display: ..."` you set on the host
@@ -2574,8 +2582,9 @@ entry only): `getSpacingClasses`, `getLayoutClasses`, `getColorClasses`,
 `getOpacityClasses`, `getZIndexClasses`, `getIconSizeClasses`,
 `getAspectRatioClasses`, `getElevationClasses`, `getMotionClasses`,
 `getChartColorClasses`, `getPatternClasses`, `getFadeClasses`,
-`getShimmerClasses`, `getPrintClasses`, `spectreThemeModes`, and
-`spectreDensityModes`, with their option and scale types
+`getShimmerClasses`, `getPrintClasses`, `getCodeTokenClasses`,
+`spectreThemeModes`, and `spectreDensityModes`, with their option and scale
+types
 
 ```ts
 import { getSpacingClasses } from '@phcdevworks/spectre-components'

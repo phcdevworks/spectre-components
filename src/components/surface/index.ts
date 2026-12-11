@@ -1,4 +1,6 @@
 import {
+  spectreSurfaceGradients,
+  type SpectreSurfaceGradient,
   spectreSurfaces,
   type SpectreSurface,
   spectreSurfaceTags,
@@ -12,6 +14,8 @@ export {
 } from './sp-surface'
 
 export {
+  spectreSurfaceGradients,
+  type SpectreSurfaceGradient,
   spectreSurfaces,
   type SpectreSurface,
   spectreSurfaceTags,
