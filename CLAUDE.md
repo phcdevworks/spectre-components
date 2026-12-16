@@ -19,22 +19,22 @@ changes.
 - **Package:** `@phcdevworks/spectre-components`
 - **Layer:** L3 of the Spectre design suite - Lit-based web component delivery
 - **Human owner:** Bradley Potts
-- **Primary AI developer:** Claude Code (`claude-sonnet-4-6`)
+- **Primary AI developer:** Claude Code
 
 [AGENTS.md](AGENTS.md) is the shared guide for agent roles, edit boundaries,
 validation, PR requirements, and non-negotiable package boundaries. This file
 only covers Claude Code's implementation workflow.
 
-## Git Access — Denied
+## Git Access — Read-Only
 
-**Claude Code has zero git access in this repo, as part of a companywide
+**Claude Code has read-only git access in this repo, as part of a companywide
 policy.** Claude Code must not run `git commit`, `git push`, `git tag`, or
-any other git command — read-only or mutating — here. This supersedes the
+any other git command that changes the repository, its refs, its configuration, or a remote — here. This supersedes the
 prior commit/push/tag grant described in this repo's `AGENTS.md`. OpenAI
 Codex now executes all git operations for this repo; see `AGENTS.md` and
 `CODEX.md`.
 
-When work is ready, Claude Code stops short of any git command and hands off
+When work is ready, Claude Code stops short of any mutating git command and hands off
 to Codex (or Bradley Potts) with a summary of files changed and validation
 performed (`npm run check`).
 

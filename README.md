@@ -29,18 +29,18 @@ consume Spectre without a framework-specific adapter.
 
 ## Documentation Map
 
-| Guide       | Path                         |
-| ----------- | ---------------------------- |
-| Agent rules | [AGENTS.md](AGENTS.md)       |
-| Claude Code | [CLAUDE.md](CLAUDE.md)       |
-| Codex       | [CODEX.md](CODEX.md)         |
-| Copilot     | [COPILOT.md](COPILOT.md)     |
-| Jules       | [JULES.md](JULES.md)         |
-| Grok        | [GROK.md](GROK.md)           |
-| Roadmap     | [ROADMAP.md](ROADMAP.md)     |
-| Todo        | [TODO.md](TODO.md)           |
-| Changelog   | [CHANGELOG.md](CHANGELOG.md) |
-| Security    | [SECURITY.md](SECURITY.md)   |
+| Guide       | Path                             |
+| ----------- | -------------------------------- |
+| Agent rules | [AGENTS.md](AGENTS.md)           |
+| Claude Code | [CLAUDE.md](CLAUDE.md)           |
+| Codex       | [CODEX.md](CODEX.md)             |
+| Copilot     | [COPILOT.md](COPILOT.md)         |
+| Antigravity | [ANTIGRAVITY.md](ANTIGRAVITY.md) |
+| Grok        | [GROK.md](GROK.md)               |
+| Roadmap     | [ROADMAP.md](ROADMAP.md)         |
+| Todo        | [TODO.md](TODO.md)               |
+| Changelog   | [CHANGELOG.md](CHANGELOG.md)     |
+| Security    | [SECURITY.md](SECURITY.md)       |
 
 [![npm version](https://img.shields.io/npm/v/@phcdevworks/spectre-components)](https://www.npmjs.com/package/@phcdevworks/spectre-components)
 [![CI](https://github.com/phcdevworks/spectre-components/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/phcdevworks/spectre-components/actions/workflows/ci.yml)
@@ -1161,6 +1161,13 @@ badge), backed by the Spectre footer chip recipe.
 **Internal target** — `[data-sp-footer-chip-native]` selects the native
 `<span>`.
 
+```html
+<sp-footer>
+  <sp-footer-chip>v1.28.0</sp-footer-chip>
+  <sp-footer-chip disabled>Beta</sp-footer-chip>
+</sp-footer>
+```
+
 ---
 
 ### sp-nav
@@ -1385,6 +1392,14 @@ component or pressing `Esc` closes it and returns focus to the trigger.
 **Internal targets** — `[data-sp-dropdown-trigger]` selects the trigger button,
 `[data-sp-dropdown-menu]` selects the menu container.
 
+```html
+<sp-dropdown placement="bottom-end" accent="top">
+  <span slot="trigger">Account</span>
+  <a href="/profile">Profile</a>
+  <a href="/settings">Settings</a>
+</sp-dropdown>
+```
+
 ---
 
 ### sp-modal
@@ -1411,6 +1426,24 @@ open, and restores focus to the previously focused element on close.
 
 **Internal target** — `[data-sp-modal-native]` selects the native dialog
 element; `[data-sp-modal-overlay]` selects the overlay backdrop.
+
+```html
+<sp-button id="open-modal">Open dialog</sp-button>
+<sp-modal id="confirm-modal" aria-label="Confirm deletion">
+  <p>Delete this item?</p>
+  <sp-button variant="danger">Delete</sp-button>
+</sp-modal>
+
+<script type="module">
+  const modal = document.querySelector('#confirm-modal')
+  document.querySelector('#open-modal').addEventListener('click', () => {
+    modal.open = true
+  })
+  modal.addEventListener('sp-close', () => {
+    modal.open = false
+  })
+</script>
+```
 
 ---
 
@@ -1445,6 +1478,14 @@ imperatively.
 
 **Internal target** — `[data-sp-toast-native]` selects the native `<div>`.
 
+```html
+<sp-toast variant="success" auto-dismiss="5000">Settings saved.</sp-toast>
+
+<script type="module">
+  document.querySelector('sp-toast').show()
+</script>
+```
+
 ---
 
 ### sp-tooltip
@@ -1473,6 +1514,13 @@ body; all other children become the trigger content.
 
 **Internal target** — `[data-sp-tooltip-native]` selects the native tooltip
 body.
+
+```html
+<sp-tooltip placement="bottom">
+  <sp-button variant="ghost">Help</sp-button>
+  <span slot="tooltip">Opens the help center</span>
+</sp-tooltip>
+```
 
 ---
 
@@ -2753,15 +2801,16 @@ pass.
 
 ## AI And Automation Boundaries
 
-Claude Code (`claude-sonnet-4-6`) is the primary development agent for this
-repository. Codex handles releases, including cutting tagged releases and GitHub
-Releases, and production stabilization. Jules handles small automated fixes and
-dependency updates. GitHub Copilot provides development support.
+Claude Code is the primary development agent for this repository. Codex handles
+releases, including cutting tagged releases and GitHub Releases, and production
+stabilization. Antigravity handles small automated fixes and dependency updates.
+GitHub Copilot provides development support.
 
-All AI agents with repository access (Claude Code, Codex, Copilot, Jules) have
-commit, push, and tag authority in this repository. Publishing to npm remains
-Bradley Potts's sole authority. See [AGENTS.md](AGENTS.md) for the full
-commit-policy and release-authority grant.
+Claude Code has read-only git access and hands finished work to Codex or Bradley
+Potts to commit. Codex, Copilot, and Antigravity have commit, push, and tag
+authority in this repository. Publishing to npm remains Bradley Potts's sole
+authority. See [AGENTS.md](AGENTS.md) for the full commit-policy and
+release-authority grant.
 
 **Protected from automated change:** component public API surface (tags,
 properties, events, slots, ARIA), the light-DOM rendering model, and the

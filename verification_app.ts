@@ -232,9 +232,47 @@ const template = html`
     <h2>sp-sidebar / sp-sidebar-toggle</h2>
     <sp-sidebar-toggle for="verification-sidebar"></sp-sidebar-toggle>
     <sp-sidebar id="verification-sidebar" hide-toggle>
-      <a href="#dashboard">Dashboard</a>
-      <a href="#settings">Settings</a>
+      <sp-sidebar-link data-verify="sidebar-link" href="#dashboard" active
+        >Dashboard</sp-sidebar-link
+      >
+      <sp-sidebar-link href="#settings">Settings</sp-sidebar-link>
+      <sp-sidebar-link href="#billing" level="child">Billing</sp-sidebar-link>
     </sp-sidebar>
+  </section>
+
+  <section>
+    <h2>sp-dropdown / sp-tooltip / sp-modal / sp-toast</h2>
+    <sp-dropdown data-verify="dropdown" accent="top">
+      <span slot="trigger">Account</span>
+      <a href="#profile">Profile</a>
+      <a href="#settings">Settings</a>
+    </sp-dropdown>
+    <sp-tooltip data-verify="tooltip" placement="bottom">
+      <sp-button variant="ghost">Hover for help</sp-button>
+      <span slot="tooltip">Opens the help center</span>
+    </sp-tooltip>
+    <sp-button
+      variant="secondary"
+      @click=${() => {
+        const modal = document.querySelector('[data-verify="modal"]')
+        if (modal) (modal as HTMLElement & { open: boolean }).open = true
+      }}
+      >Open modal</sp-button
+    >
+    <sp-modal
+      data-verify="modal"
+      aria-label="Confirm deletion"
+      @sp-close=${(event: Event) => {
+        ;(event.currentTarget as HTMLElement & { open: boolean }).open = false
+      }}
+    >
+      <p>Delete this item?</p>
+      <sp-button variant="danger">Delete</sp-button>
+    </sp-modal>
+    <sp-toast data-verify="toast" variant="success">Settings saved.</sp-toast>
+    <sp-toast variant="warning" accent="left" accent-color="warning"
+      >Session expires soon.</sp-toast
+    >
   </section>
 
   <section>
@@ -457,9 +495,15 @@ const template = html`
     <sp-section data-verify="hero-section" hero="sm" attached
       ><p>Hero band</p></sp-section
     >
-    <sp-footer data-verify="footer-light" appearance="light" surface="subtle"
-      ><p>Light footer</p></sp-footer
-    >
+    <sp-footer data-verify="footer-light" appearance="light" surface="subtle">
+      <p>Light footer</p>
+      <sp-footer-link data-verify="footer-link" href="#privacy"
+        >Privacy</sp-footer-link
+      >
+      <sp-footer-link href="#terms" active>Terms</sp-footer-link>
+      <sp-footer-link disabled>Archive</sp-footer-link>
+      <sp-footer-chip data-verify="footer-chip">v1.28.0</sp-footer-chip>
+    </sp-footer>
   </section>
 
   <section>

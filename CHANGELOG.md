@@ -6,6 +6,34 @@ reflects package releases published to npm.
 
 ## [Unreleased]
 
+### Changed
+
+- Brought the repo to the companywide repo standard (`REPO_STANDARD.md` in both
+  HQ roots, 2026-12-15): standard `.editorconfig`, `.gitattributes`, and
+  `.claude/settings.json`, Dependabot config, and issue templates; every agent
+  guide carries the required sections; guides name Claude Code without a model
+  ID. Retired issue templates `docs_request.md`; their standard replacements
+  cover them.
+- Google Antigravity replaces Google Jules as the bounded automated-maintenance
+  agent (Bradley Potts, 2026-12-15), with the same scope and commit authority:
+  `JULES.md` is now `ANTIGRAVITY.md`, and every agent guide names Antigravity.
+- The `Publish to npm` workflow now matches the companywide copy
+  (`actions/checkout@v7`, a 15-minute timeout).
+- CI uses `actions/checkout@v7`, matching the other npm packages.
+- Claude Code now has read-only git access here, as companywide (Bradley Potts,
+  2026-12-12): it may read status, diffs, and history, and every mutating git
+  command stays denied in the agent guides and `.claude/settings.json`. Codex
+  still executes all commits and pushes.
+
+### Documentation
+
+- README usage examples for `sp-dropdown`, `sp-modal`, `sp-toast`, `sp-tooltip`,
+  and `sp-footer-chip`, which had none. The README's AI section no longer says
+  Claude Code has commit authority.
+- The local verification app (`npm run verify:app`) now covers every component:
+  added `sp-dropdown`, `sp-tooltip`, `sp-modal`, `sp-toast`, `sp-footer-link`,
+  `sp-footer-chip`, and `sp-sidebar-link` demos.
+
 ## [1.28.0] - 2026-12-11
 
 **Release Title:** Layout and Surface Parity
