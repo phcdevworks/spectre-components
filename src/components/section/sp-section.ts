@@ -3,9 +3,11 @@ import { ifDefined } from 'lit/directives/if-defined.js'
 
 import { SpectreProjectableElement } from '../../utils/projectable'
 import {
+  isSectionBackground,
   isSectionHero,
   isSpacingStep,
   sanitizeUtilityClasses,
+  type SpectreSectionBackground,
   type SpectreSectionHero,
   type SpectreSpacingStep
 } from '../../utils/form'
@@ -22,6 +24,7 @@ export interface SpectreSectionProps {
   ariaLabelledBy?: string | null
   ariaDescribedBy?: string | null
   attached?: boolean | undefined
+  background?: SpectreSectionBackground | undefined
   gap?: SpectreSpacingStep | undefined
   hero?: SpectreSectionHero | undefined
   id?: string | null | undefined
@@ -36,6 +39,7 @@ export class SpectreSectionElement
 {
   static properties = {
     attached: { type: Boolean, reflect: true },
+    background: { type: String, reflect: true },
     gap: { type: String, reflect: true },
     hero: { type: String, reflect: true },
     innerClass: { attribute: 'inner-class', type: String },
@@ -43,6 +47,7 @@ export class SpectreSectionElement
   }
 
   attached: boolean | undefined = false
+  background: SpectreSectionBackground | undefined = undefined
   gap: SpectreSpacingStep | undefined = undefined
   hero: SpectreSectionHero | undefined = undefined
   innerClass: string | undefined = undefined
@@ -85,6 +90,13 @@ export class SpectreSectionElement
     changedProperties: Map<PropertyKey, unknown>
   ): void {
     if (
+      changedProperties.has('background') &&
+      this.background != null &&
+      !isSectionBackground(this.background)
+    ) {
+      this.background = undefined
+    }
+    if (
       changedProperties.has('gap') &&
       this.gap != null &&
       !isSpacingStep(this.gap)
@@ -113,6 +125,7 @@ export class SpectreSectionElement
   private get sectionClasses(): string {
     const recipeClasses = getSectionClasses({
       ...(this.attached === true && { attached: true }),
+      ...(this.background != null && { background: this.background }),
       ...(this.gap != null && { gap: this.gap as SectionGap }),
       ...(this.hero != null && {
         hero: this.hero as NonNullable<SectionRecipeOptions['hero']>

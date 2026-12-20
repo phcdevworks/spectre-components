@@ -34,6 +34,7 @@ export interface SpectreButtonProps extends SpectreInteractionStateProps {
   autofocus?: boolean | null | undefined
   compact?: boolean | undefined
   disabled?: boolean | undefined
+  flat?: boolean | undefined
   form?: string | undefined
   fullWidth?: boolean | undefined
   href?: string | undefined
@@ -62,6 +63,7 @@ export class SpectreButtonElement
     ...interactionStateProperties,
     compact: { type: Boolean, reflect: true },
     disabled: { type: Boolean, reflect: true },
+    flat: { type: Boolean, reflect: true },
     form: { type: String },
     fullWidth: { attribute: 'full-width', type: Boolean, reflect: true },
     href: { type: String, reflect: true },
@@ -86,6 +88,7 @@ export class SpectreButtonElement
 
   compact: boolean | undefined = false
   disabled: boolean | undefined = false
+  flat: boolean | undefined = false
   form: string | undefined
   fullWidth: boolean | undefined = false
   href: string | undefined
@@ -159,6 +162,10 @@ export class SpectreButtonElement
       this.disabled = false
     }
 
+    if (changedProperties.has('flat') && this.flat == null) {
+      this.flat = false
+    }
+
     if (changedProperties.has('fullWidth') && this.fullWidth == null) {
       this.fullWidth = false
     }
@@ -212,6 +219,7 @@ export class SpectreButtonElement
       ...interactionStates(this),
       compact: this.compact ?? false,
       disabled: this.isDisabled,
+      flat: this.flat ?? false,
       fullWidth: this.fullWidth ?? false,
       iconOnly: this.iconOnly ?? false,
       loading: this.loading ?? false,

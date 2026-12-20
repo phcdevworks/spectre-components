@@ -6,7 +6,33 @@ reflects package releases published to npm.
 
 ## [Unreleased]
 
+## [1.29.0] - 2026-12-21
+
+**Release Title:** Brand and Wash Parity
+
+Contract change type: additive
+
+### Added
+
+- Full `@phcdevworks/spectre-ui` 5.13.0 / `spectre-tokens` 4.20.0 parity:
+  - `sp-button` `flat` drops the resting shadow of a `primary` or `cta` button
+    and keeps its focus ring (`sp-btn--flat`). Requested by this package on
+    2026-12-11.
+  - `sp-icon-box` `variant="brand"`, the brand icon-box pair.
+  - `sp-surface` `gradient="wash"`, the soft action-tinted glow, which carries
+    the on-page text roles.
+  - `sp-section` `background="plain" | "wash"`. Unknown values are dropped.
+  - `spectreSectionBackgrounds` allowlist with `SpectreSectionBackground`;
+    `spectreIconBoxVariants` gains `brand` and `spectreSurfaceGradients` gains
+    `wash`.
+  - `sp-icon` renders the new Lucide `EggCrack` and `Leather` icons through
+    `spectre-ui/icons` with no change here.
+
 ### Changed
+
+- Raised `@phcdevworks/spectre-tokens` to `^4.20.0` and
+  `@phcdevworks/spectre-ui` to `^5.13.0`; dev tooling bumped (`@playwright/test`
+  1.66.1, `@typescript/native` 7.1.2).
 
 - Brought the repo to the companywide repo standard (`REPO_STANDARD.md` in both
   HQ roots, 2026-12-15): standard `.editorconfig`, `.gitattributes`, and
@@ -1335,7 +1361,9 @@ Contract change type: N/A
 - Tightened property validation and control consistency for early public APIs.
 
 [unreleased]:
-  https://github.com/phcdevworks/spectre-components/compare/v1.28.0...HEAD
+  https://github.com/phcdevworks/spectre-components/compare/v1.29.0...HEAD
+[1.29.0]:
+  https://github.com/phcdevworks/spectre-components/compare/v1.28.0...v1.29.0
 [1.28.0]:
   https://github.com/phcdevworks/spectre-components/compare/v1.27.0...v1.28.0
 [1.27.0]:

@@ -16,7 +16,7 @@ consume Spectre without a framework-specific adapter.
 | Project team           | `project-design`                    |
 | Repository role        | Spectre L3a Lit web component layer |
 | Package/artifact       | `@phcdevworks/spectre-components`   |
-| Current version/status | 1.28.0                              |
+| Current version/status | 1.29.0                              |
 
 ## Standard Workflow
 
@@ -348,6 +348,7 @@ when the button needs to navigate rather than submit/act.
 | `disabled`         | boolean                                                                                                                                     | `false`   | Disables the button; if `href` is also set, still renders `<button disabled>`                             |
 | `full-width`       | boolean                                                                                                                                     | `false`   | Spans full container width                                                                                |
 | `pill`             | boolean                                                                                                                                     | `false`   | Pill / fully-rounded corners                                                                              |
+| `flat`             | boolean                                                                                                                                     | `false`   | Drops the resting shadow of a `primary` or `cta` button and keeps its focus ring                          |
 | `compact`          | boolean                                                                                                                                     | `false`   | Denser padding/height variant                                                                             |
 | `inner-class`      | string                                                                                                                                      | —         | Spectre utility classes applied to the native `<button>`/`<a>`                                            |
 | `name`             | string                                                                                                                                      | —         | Form field name                                                                                           |
@@ -637,17 +638,17 @@ Renders a `<div>` icon container backed by the Spectre icon-box recipe.
 
 **Attributes**
 
-| Attribute                 | Type                                                                                                           | Default   | Description                                                 |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------- |
-| `variant`                 | `primary \| secondary \| ghost \| danger \| success \| warning \| info \| accent \| cta \| neutral \| outline` | `primary` | Visual style                                                |
-| `size`                    | `sm \| md \| lg`                                                                                               | `md`      | Icon-box size                                               |
-| `icon-size`               | `xs \| sm \| md \| lg \| xl \| 2xl \| 3xl`                                                                     | —         | Glyph size from `--sp-icon-*`; omitted keeps 1em of the box |
-| `disabled`                | boolean                                                                                                        | `false`   | Disabled visual state                                       |
-| `loading`                 | boolean                                                                                                        | `false`   | Busy visual state                                           |
-| `interactive`             | boolean                                                                                                        | `false`   | Applies interactive styling                                 |
-| `pill`                    | boolean                                                                                                        | `false`   | Pill / fully-rounded corners                                |
-| `full-width`              | boolean                                                                                                        | `false`   | Spans full container width                                  |
-| `id` / `title` / `aria-*` | string                                                                                                         | —         | Forwarded to the native `<div>`                             |
+| Attribute                 | Type                                                                                                                    | Default   | Description                                                 |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------- |
+| `variant`                 | `primary \| brand \| secondary \| ghost \| danger \| success \| warning \| info \| accent \| cta \| neutral \| outline` | `primary` | Visual style                                                |
+| `size`                    | `sm \| md \| lg`                                                                                                        | `md`      | Icon-box size                                               |
+| `icon-size`               | `xs \| sm \| md \| lg \| xl \| 2xl \| 3xl`                                                                              | —         | Glyph size from `--sp-icon-*`; omitted keeps 1em of the box |
+| `disabled`                | boolean                                                                                                                 | `false`   | Disabled visual state                                       |
+| `loading`                 | boolean                                                                                                                 | `false`   | Busy visual state                                           |
+| `interactive`             | boolean                                                                                                                 | `false`   | Applies interactive styling                                 |
+| `pill`                    | boolean                                                                                                                 | `false`   | Pill / fully-rounded corners                                |
+| `full-width`              | boolean                                                                                                                 | `false`   | Spans full container width                                  |
+| `id` / `title` / `aria-*` | string                                                                                                                  | —         | Forwarded to the native `<div>`                             |
 
 **Content projection** — children become the icon-box content. Project an
 `sp-icon` to render a glyph by name:
@@ -1029,14 +1030,15 @@ Renders a `<section>` layout wrapper backed by the Spectre section recipe.
 
 **Attributes**
 
-| Attribute                 | Type                                        | Default | Description                                                         |
-| ------------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------- |
-| `spacing`                 | `sm \| md \| lg \| xl \| 2xl \| 3xl \| 4xl` | `md`    | Symmetric block padding step                                        |
-| `gap`                     | `sm \| md \| lg \| xl \| 2xl \| 3xl \| 4xl` | —       | Stacks direct children with this gap                                |
-| `hero`                    | `sm \| md \| lg`                            | —       | Asymmetric hero padding (more above than below); replaces `spacing` |
-| `attached`                | boolean                                     | `false` | Drops the top padding of a band that belongs to the section above   |
-| `inner-class`             | string                                      | —       | Spectre utility classes applied to the native `<section>`           |
-| `id` / `title` / `aria-*` | string                                      | —       | Forwarded to the native `<section>`                                 |
+| Attribute                 | Type                                        | Default | Description                                                                           |
+| ------------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------- |
+| `spacing`                 | `sm \| md \| lg \| xl \| 2xl \| 3xl \| 4xl` | `md`    | Symmetric block padding step                                                          |
+| `gap`                     | `sm \| md \| lg \| xl \| 2xl \| 3xl \| 4xl` | —       | Stacks direct children with this gap                                                  |
+| `hero`                    | `sm \| md \| lg`                            | —       | Asymmetric hero padding (more above than below); replaces `spacing`                   |
+| `attached`                | boolean                                     | `false` | Drops the top padding of a band that belongs to the section above                     |
+| `background`              | `plain \| wash`                             | `plain` | `wash` paints the soft action-tinted glow behind the band; unknown values are dropped |
+| `inner-class`             | string                                      | —       | Spectre utility classes applied to the native `<section>`                             |
+| `id` / `title` / `aria-*` | string                                      | —       | Forwarded to the native `<section>`                                                   |
 
 A hero needs no `sp-pt-*`/`sp-pb-*`/`sp-py-*` override and no selector on the
 rendered `<section>`; choose its size with `hero`. Use `attached` on a band such
@@ -1045,7 +1047,7 @@ padding alone. Back-to-back sections on different surfaces keep their own
 padding.
 
 ```html
-<sp-section hero="lg">...</sp-section>
+<sp-section hero="lg" background="wash">...</sp-section>
 <sp-section attached spacing="sm"
   ><sp-logo-cloud>...</sp-logo-cloud></sp-section
 >
@@ -1163,7 +1165,7 @@ badge), backed by the Spectre footer chip recipe.
 
 ```html
 <sp-footer>
-  <sp-footer-chip>v1.28.0</sp-footer-chip>
+  <sp-footer-chip>v1.29.0</sp-footer-chip>
   <sp-footer-chip disabled>Beta</sp-footer-chip>
 </sp-footer>
 ```
@@ -2317,14 +2319,14 @@ A horizontal rule backed by `getDividerClasses`.
 
 A container painted with a `--sp-surface-*` role, backed by `getSurfaceClasses`.
 
-| Attribute                       | Type                                                                                                           | Default | Description                                                                                                    |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------- |
-| `surface`                       | `page \| card \| subtle \| overlay \| input \| inverse \| hero` (and `hover`, `selected`, `active`, `divider`) | —       | Surface role; no background when unset                                                                         |
-| `gradient`                      | `action`                                                                                                       | —       | Paints the action surface gradient over the `surface` fallback; pair with `sp-text variant="onGradientAction"` |
-| `hover` / `selected` / `active` | boolean                                                                                                        | `false` | Paints the hover, selected, or active surface state                                                            |
-| `as`                            | `div \| section \| article \| aside \| header \| footer \| li`                                                 | `div`   | Rendered element tag                                                                                           |
-| `inner-class`                   | string                                                                                                         | —       | Spectre utility classes (for example padding) on the native element                                            |
-| `id` / `title` / `aria-*`       | string                                                                                                         | —       | Forwarded to the native element                                                                                |
+| Attribute                       | Type                                                                                                           | Default | Description                                                                                                                                                                    |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `surface`                       | `page \| card \| subtle \| overlay \| input \| inverse \| hero` (and `hover`, `selected`, `active`, `divider`) | —       | Surface role; no background when unset                                                                                                                                         |
+| `gradient`                      | `action \| wash`                                                                                               | —       | Paints the action surface gradient over the `surface` fallback (pair with `sp-text variant="onGradientAction"`), or the soft `wash` glow, which carries the on-page text roles |
+| `hover` / `selected` / `active` | boolean                                                                                                        | `false` | Paints the hover, selected, or active surface state                                                                                                                            |
+| `as`                            | `div \| section \| article \| aside \| header \| footer \| li`                                                 | `div`   | Rendered element tag                                                                                                                                                           |
+| `inner-class`                   | string                                                                                                         | —       | Spectre utility classes (for example padding) on the native element                                                                                                            |
+| `id` / `title` / `aria-*`       | string                                                                                                         | —       | Forwarded to the native element                                                                                                                                                |
 
 With `as="li"` the host renders as `display: contents`, so the `<li>` is laid
 out directly by its list. An inline `style="display: ..."` you set on the host

@@ -351,8 +351,22 @@ export function isSectionHero(value: unknown): value is SpectreSectionHero {
   )
 }
 
+export const spectreSectionBackgrounds = ['plain', 'wash'] as const
+
+export type SpectreSectionBackground =
+  (typeof spectreSectionBackgrounds)[number]
+
+export function isSectionBackground(
+  value: unknown
+): value is SpectreSectionBackground {
+  return (spectreSectionBackgrounds as readonly string[]).includes(
+    value as string
+  )
+}
+
 export const spectreIconBoxVariants = [
   'primary',
+  'brand',
   'secondary',
   'success',
   'warning',
@@ -482,7 +496,7 @@ export function isListGroupInset(
   return (spectreListGroupInsets as readonly string[]).includes(value as string)
 }
 
-export const spectreSurfaceGradients = ['action'] as const
+export const spectreSurfaceGradients = ['action', 'wash'] as const
 
 export type SpectreSurfaceGradient = (typeof spectreSurfaceGradients)[number]
 
